@@ -226,6 +226,18 @@ export default function Home() {
               &ldquo;From childhood moments of caring for others through food to creating a brand inspired by the Holy
               Spirit, Chef Uriel believes every meal should carry love, excellence, and a story.&rdquo;
             </blockquote>
+            <Link
+              href="/our-story#certifications"
+              className="mt-6 flex items-center gap-3 text-sm text-forest-800 hover:text-burgundy-800"
+            >
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-forest-900 text-gold-400">
+                <Icon name="star" className="h-4 w-4" />
+              </span>
+              <span>
+                <span className="font-semibold">Professionally trained &amp; certified</span> in catering, baking, pastries,
+                desserts and drinks
+              </span>
+            </Link>
             <div className="mt-8">
               <Button href="/our-story" variant="burgundy">
                 Read My Story

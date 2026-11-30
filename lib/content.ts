@@ -424,3 +424,40 @@ export const monthlyRotation = [
     ],
   },
 ] as const;
+
+/* ---------- Chef Uriel's training & certifications ---------- */
+
+export const certifications = [
+  {
+    institution: "Osas Cakes, Pastries 'n' Event Mgt",
+    award: "Certificate of Completion",
+    course: "Advanced Cake Making, Pastries & Small Chops",
+    detail: "Specialised course",
+    date: "November 2021",
+    icon: "star",
+  },
+  {
+    institution: "Kotide Cakes and More",
+    award: "Certificate of Achievement",
+    course: "Baking & Food Catering Skills",
+    detail: "Intensive training across 100+ recipes and ingredients",
+    date: "September 2021",
+    icon: "stew",
+  },
+  {
+    institution: "Kotide Training World: Master of Desserts & Drinks",
+    award: "Certificate of Achievement",
+    course: "Smoothies, Yoghurts, Fruit Parfaits, Fruit Juice & Ice Cream",
+    detail: "Intensive training across 70+ recipes and ingredients",
+    date: "September 2021",
+    icon: "healthy",
+  },
+  {
+    institution: "Kotide Training World: Master of Desserts & Drinks",
+    award: "Certificate of Achievement",
+    course: "Cocktails, Mocktails, Milkshakes, Chapman, Barbecue Grills & Cupcakes",
+    detail: "Intensive training across 50+ recipes and ingredients",
+    date: "September 2021",
+    icon: "comfort",
+  },
+] as const;

@@ -5,6 +5,7 @@ import { Icon } from "@/components/Icon";
 import {
   brandLine,
   brandPhilosophy,
+  certifications,
   chef,
   coreValues,
   manifesto,
@@ -128,6 +129,31 @@ export default function OurStory() {
           </div>
         </div>
       </article>
+
+      {/* Training & certifications */}
+      <section id="certifications" className="scroll-mt-24 bg-motif bg-burgundy-900 px-4 py-24">
+        <SectionHeading eyebrow="Trained & certified" title="Training & Certifications" tone="dark">
+          Formal culinary training became an opportunity to refine and expand what I already knew, from catering and
+          baking to pastries, desserts and drinks.
+        </SectionHeading>
+        <ul className="mx-auto mt-14 grid max-w-6xl gap-6 md:grid-cols-2">
+          {certifications.map((c) => (
+            <li key={c.course} className="flex gap-5 border border-gold-500/40 bg-burgundy-950/50 p-7">
+              <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-gold-500 text-burgundy-950">
+                <Icon name={c.icon} className="h-6 w-6" />
+              </span>
+              <div>
+                <p className="text-[0.65rem] font-semibold uppercase tracking-[0.25em] text-gold-400">
+                  {c.award} · {c.date}
+                </p>
+                <h3 className="mt-2 font-display text-2xl leading-snug text-cream-50">{c.course}</h3>
+                <p className="mt-2 text-sm text-cream-200/85">{c.institution}</p>
+                <p className="mt-1 text-sm italic text-cream-200/70">{c.detail}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
 
       <section className="bg-cream-100 px-4 py-24">
         <SectionHeading eyebrow="Our philosophy" title="At Uriel Cuisine, we believe" />
