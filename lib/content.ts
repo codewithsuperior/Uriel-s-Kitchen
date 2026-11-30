@@ -161,28 +161,47 @@ export const packaging: { label: string; image: ImageRef }[] = [
   { label: "The chef's signature", image: { alt: "Chef Uriel's signature" } },
 ];
 
-/**
- * TODO(client): replace with real customer reviews (with their permission).
- * Entries with `placeholder: true` render with a visible "sample" note.
- */
-export const testimonials = [
+/** Real customer reviews, shared by Chef Uriel. */
+export const testimonials: { quote: string; name: string; detail?: string }[] = [
   {
-    quote: "Your customer's words will go here: what they loved about the food, the packaging and the care.",
-    name: "Customer name",
-    detail: "Agbara",
-    placeholder: true,
+    quote: "Honestly, on both occasions I ate your food it was so nice. You supposed organise master class for people. You have mastered the art of making smokey jollof rice, just stick to it and don't change it.",
+    name: "Funmi",
   },
   {
-    quote: "A second review, ideally from a catering or event client, describing the experience on the day.",
-    name: "Customer name",
-    detail: "Event client",
-    placeholder: true,
+    quote: "The food was hum 😋 superb 👌 I enjoyed every taste. The process was lovely. In fact, to be candid, I have never met someone with the kind of culinary skills you showcased. I had to take the Gen Z rice home to my aunt to taste 😋.",
+    name: "Mercy",
   },
   {
-    quote: "A third review, perhaps from a weekday lunch subscriber, about freshness, the zobo and reliability.",
-    name: "Customer name",
-    detail: "Lunch subscriber",
-    placeholder: true,
+    quote: "Omo, I really enjoyed the meal. It was fresh, and very tasty. The portion was satisfying, and everything was neatly packaged. I'll definitely be ordering again and would recommend it to anyone looking for good homemade food.",
+    name: "Linda",
+  },
+  {
+    quote: "I received my order, and I must commend you on the exceptional quality. The taste exceeded my expectations and delivered exactly the authentic party jollof rice experience I was hoping for. Thank you for your excellent service. Please keep up the outstanding work.",
+    name: "Martin",
+  },
+  {
+    quote: "Hi, Chef Uriel. I've eaten at a lot of places, but your food feels like home. The flavours are rich, everything is cooked to perfection, and the hospitality is top tier. Thank you for putting so much heart into every plate. I'll definitely come again!!",
+    name: "Korede",
+  },
+  {
+    quote: "Your food will always be the first for me, it tastes like home. I'll always come back for more. I like that you have a good plan and how to execute it for the business. You have a clear strategy. That's great. But in all, you are a great cook 🤍",
+    name: "Pablo",
+  },
+  {
+    quote: "The meals were top notch, too continental and very neatly cooked. Very satisfying.",
+    name: "Coach Malcolm",
+  },
+  {
+    quote: "Chef Uriel, what did you put in your coleslaw ooo! Jokes aside, I have never tasted a coleslaw this sweet and to be truthful, I feel like it shouldn't finish. Please I'd like to order a bigger size by the weekend.",
+    name: "Mrs. Uche",
+  },
+  {
+    quote: "From the smokey jollof, to the soup, down to the stew, I dough cap for you. Chef Uriel, you outdid yourself. Thank you for serving us good food 🫠",
+    name: "Raiment by firstladie",
+  },
+  {
+    quote: "That jollof was so on point... For the quantity you made, it tasted rich and homemade.",
+    name: "Cynthia Emili",
   },
 ];
 
