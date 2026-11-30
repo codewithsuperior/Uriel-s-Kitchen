@@ -10,6 +10,13 @@ export const hero = {
   intro:
     "Authentic Nigerian favourites, African flavours, and continental delights crafted with love and excellence.",
   image: { src: undefined, alt: "A beautifully arranged Nigerian meal on a luxury dining table" } as ImageRef,
+  /** Top-down dish photo for the spinning plate. Without `src`, a decorative charger plate shows. */
+  plate: { src: undefined, alt: "A signature Uriel Cuisine dish on a gold-rimmed plate" } as ImageRef,
+};
+
+export const chef = {
+  photo: "/images/chef-uriel.jpg",
+  alt: "Chef Uriel smiling in her white Uriel Cuisine chef coat and burgundy apron",
 };
 
 export const experience = [
@@ -177,3 +184,63 @@ export const whyChoose = [
   "Heartfelt customer experience",
   "A taste of tradition with a modern touch",
 ];
+
+/* ---------- Brand foundation ---------- */
+
+export const brandLine = "Serving Health. Sharing Love. Inspiring Hope.";
+export const brandSignoff = ["Nourishing Lives.", "Inspiring Hope.", "Sharing Love."];
+export const brandBadge = ["Made with love", "Served with purpose"];
+
+export const vision =
+  "To become the world's most trusted purpose-driven culinary brand, transforming lives through healthy, exceptional meals that nourish the body, inspire the soul, and bring people together in love, one table, one family, and one community at a time.";
+
+export const mission =
+  "At Uriel Cuisine, our mission is to promote good health through wholesome, intentionally prepared meals made with excellence and divine guidance. We create nourishing food experiences that inspire wellness, joy, and bring people together in love.";
+
+export const purpose =
+  "To nourish lives, inspire healthier living, and strengthen relationships by serving exceptional meals prepared with love, excellence, and divine guidance.";
+
+export const brandPhilosophy = [
+  "We believe that food is one of God's greatest gifts to humanity. It has the power to heal, nourish, comfort, celebrate, and unite people across cultures and generations.",
+  "At Uriel Cuisine, cooking is not merely a profession, it is a calling. Every recipe is thoughtfully crafted, every ingredient carefully selected, and every meal prepared with excellence, integrity, and compassion. We seek God's wisdom in what we create because we believe true nourishment begins with purpose.",
+  "Our goal is to enrich lives by serving meals that promote health, restore strength, and create lasting memories around the table.",
+];
+
+export const coreValues = [
+  { icon: "sunrise", title: "Divine Guidance", text: "We seek God's wisdom in every decision, ensuring that our work reflects integrity, purpose, and compassion." },
+  { icon: "star", title: "Excellence", text: "We pursue the highest standards in food quality, presentation, hygiene, and customer service." },
+  { icon: "heartPulse", title: "Health & Wellness", text: "We are committed to preparing balanced, wholesome meals using quality ingredients that support healthier living." },
+  { icon: "handHeart", title: "Love & Hospitality", text: "Every customer is welcomed with warmth, respect, and genuine care, making each meal a memorable experience." },
+  { icon: "shield", title: "Integrity", text: "We are honest, transparent, and accountable in every interaction with our customers, partners, and employees." },
+  { icon: "lightbulb", title: "Innovation", text: "We continually refine our recipes, services, and processes to exceed customer expectations." },
+  { icon: "users", title: "Community", text: "We believe meals create meaningful connections and strengthen families, friendships, workplaces, and communities." },
+] as const;
+
+export const promise = {
+  intro: "Every meal from Uriel Cuisine is intentionally prepared to be:",
+  points: [
+    "Fresh",
+    "Healthy",
+    "Hygienic",
+    "Beautifully presented",
+    "Rich in authentic flavour",
+    "Delivered with care",
+    "Worthy of your trust",
+  ],
+};
+
+export const manifesto = {
+  beliefs: [
+    "We believe food is more than nourishment, it is an expression of love, a source of healing, and a bridge that brings people together.",
+    "We believe every meal should be prepared with care, every ingredient chosen with purpose, and every customer served with dignity.",
+    "We refuse to compromise on quality because excellence honors both our customers and our calling.",
+    "We choose freshness over shortcuts, integrity over convenience, and service over self-interest.",
+    "Whether serving a family at home, a busy professional, or a corporate team, we strive to create moments that remind people they are valued.",
+  ],
+  closing: [
+    "At Uriel Cuisine, we do more than cook.",
+    "We nourish. We serve. We bring people together.",
+    "This is our purpose. This is our promise.",
+    "This is A Taste of Haven.",
+  ],
+};

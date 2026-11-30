@@ -22,6 +22,9 @@ export const site = {
   },
   /** Only networks listed here are shown. Add Instagram/Facebook when available. */
   socials: [
+    // Handles from the brand foundation sheet (@urielcuisine).
+    { network: "instagram", label: "Instagram", handle: "@urielcuisine", url: "https://www.instagram.com/urielcuisine" },
+    { network: "facebook", label: "Facebook", handle: "@urielcuisine", url: "https://www.facebook.com/urielcuisine" },
     { network: "threads", label: "Threads", handle: "@urielcuisine", url: "https://www.threads.com/@urielcuisine" },
   ] as { network: "threads" | "instagram" | "facebook"; label: string; handle: string; url: string }[],
 } as const;

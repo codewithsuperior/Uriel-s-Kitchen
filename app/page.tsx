@@ -3,8 +3,14 @@ import { ArrowRight, Check, Quote } from "lucide-react";
 import { Button, ImageSlot, SectionHeading } from "@/components/ui";
 import { Icon } from "@/components/Icon";
 import { Logo } from "@/components/Wordmark";
+import { SpinningPlate } from "@/components/SpinningPlate";
+import Image from "next/image";
 import { OrderCTA } from "@/components/OrderCTA";
 import {
+  brandBadge,
+  brandLine,
+  chef,
+  promise,
   experience,
   featuredMenu,
   hero,
@@ -22,25 +28,53 @@ export default function Home() {
       <section className="relative flex min-h-[100svh] items-center justify-center overflow-hidden bg-burgundy-950">
         <ImageSlot image={hero.image} className="absolute inset-0" sizes="100vw" priority />
         <div className="absolute inset-0 bg-gradient-to-b from-burgundy-950/85 via-burgundy-900/75 to-burgundy-950/95" aria-hidden />
-        <div className="relative z-10 mx-auto max-w-3xl px-4 pb-16 pt-32 text-center">
-          <p className="mb-6 text-xs font-semibold uppercase tracking-[0.5em] text-cream-200/85">Welcome to</p>
-          <h1>
-            <span className="sr-only">
-              {site.name}: {site.tagline}
-            </span>
-            <Logo
-              size={300}
-              priority
-              className="mx-auto h-56 w-56 shadow-2xl shadow-black/50 ring-1 ring-gold-500/50 sm:h-72 sm:w-72"
-            />
-          </h1>
-          <p className="mt-6 text-xs font-semibold uppercase tracking-[0.35em] text-gold-300">{site.motto}</p>
-          <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-cream-200/90">{hero.intro}</p>
-          <div className="mt-10 flex flex-wrap justify-center gap-4">
-            <Button href={whatsappLink()}>Order Now</Button>
-            <Button href="/menu" variant="cream">
-              View Menu
-            </Button>
+        <div className="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-12 px-4 pb-16 pt-28 lg:grid-cols-[1fr_1.1fr] lg:pt-32">
+          {/* Text */}
+          <div className="order-2 text-center lg:order-1 lg:text-left">
+            <p className="mb-5 text-xs font-semibold uppercase tracking-[0.5em] text-cream-200/85">Welcome to</p>
+            <h1>
+              <span className="sr-only">
+                {site.name}: {site.tagline}
+              </span>
+              <Logo
+                size={220}
+                priority
+                className="mx-auto h-44 w-44 shadow-2xl shadow-black/50 ring-1 ring-gold-500/50 sm:h-52 sm:w-52 lg:mx-0"
+              />
+            </h1>
+            <p className="mt-7 font-display text-2xl italic text-cream-100 sm:text-3xl">{brandLine}</p>
+            <span className="gold-rule mx-auto mt-5 lg:mx-0" aria-hidden />
+            <p className="mt-5 text-xs font-semibold uppercase tracking-[0.35em] text-gold-300">{site.motto}</p>
+            <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-cream-200/90 lg:mx-0">{hero.intro}</p>
+            <div className="mt-9 flex flex-wrap justify-center gap-4 lg:justify-start">
+              <Button href={whatsappLink()}>Order Now</Button>
+              <Button href="/menu" variant="cream">
+                View Menu
+              </Button>
+            </div>
+          </div>
+
+          {/* Spinning plate with Chef Uriel beside it */}
+          <div className="relative order-1 mx-auto w-full max-w-[22rem] sm:max-w-md lg:order-2 lg:max-w-none">
+            <div className="ml-auto w-[78%]">
+              <SpinningPlate src={hero.plate.src} alt={hero.plate.alt} />
+            </div>
+            <figure className="absolute bottom-[-6%] left-0 w-[46%]">
+              <div className="overflow-hidden rounded-t-full border-2 border-gold-500 bg-burgundy-950 shadow-2xl shadow-black/60">
+                <Image
+                  src={chef.photo}
+                  alt={chef.alt}
+                  width={640}
+                  height={640}
+                  priority
+                  sizes="(min-width: 1024px) 260px, 45vw"
+                  className="aspect-[3/4] w-full object-cover object-top"
+                />
+              </div>
+              <figcaption className="mt-2 text-center font-display text-base italic text-gold-300 sm:text-lg">
+                {site.chef.shortName}
+              </figcaption>
+            </figure>
           </div>
         </div>
       </section>
@@ -61,6 +95,32 @@ export default function Home() {
               <p className="mt-3 leading-relaxed text-ink/75">{e.text}</p>
             </article>
           ))}
+        </div>
+      </section>
+
+      {/* Our Promise (brand foundation) */}
+      <section className="px-4 pb-24">
+        <div className="relative mx-auto grid max-w-6xl items-center gap-10 overflow-hidden bg-forest-900 px-8 py-12 text-cream-100 sm:px-12 md:grid-cols-[1fr_1.3fr]">
+          <div className="bg-motif absolute inset-0 opacity-60" aria-hidden />
+          <div className="relative">
+            <p className="text-xs font-semibold uppercase tracking-[0.35em] text-gold-400">Our promise</p>
+            <h2 className="mt-3 font-display text-4xl font-semibold leading-tight sm:text-5xl">{promise.intro}</h2>
+            <div className="mt-8 inline-flex h-32 w-32 flex-col items-center justify-center rounded-full border-2 border-gold-500 bg-cream-100 text-center text-burgundy-900 shadow-xl">
+              <Icon name="heart" className="h-5 w-5 text-burgundy-700" />
+              {brandBadge.map((l) => (
+                <span key={l} className="mt-1 text-[0.6rem] font-semibold uppercase leading-tight tracking-[0.15em]">
+                  {l}
+                </span>
+              ))}
+            </div>
+          </div>
+          <ul className="relative grid gap-x-8 gap-y-4 sm:grid-cols-2">
+            {promise.points.map((p) => (
+              <li key={p} className="flex items-center gap-3 border-b border-gold-500/20 pb-3 font-display text-2xl">
+                <Check className="h-5 w-5 shrink-0 text-gold-400" aria-hidden /> {p}
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -144,7 +204,7 @@ export default function Home() {
           <div className="relative">
             <div className="absolute -left-4 -top-4 h-full w-full border border-gold-500/50" aria-hidden />
             <ImageSlot
-              image={{ alt: "Chef Uriel in an elegant chef coat in her kitchen" }}
+              image={{ src: chef.photo, alt: chef.alt }}
               label="Portrait of Chef Uriel"
               className="relative aspect-[4/5]"
               sizes="(min-width: 768px) 50vw, 100vw"

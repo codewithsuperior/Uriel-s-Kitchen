@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { nav, site, whatsappLink } from "@/lib/site";
+import { brandSignoff } from "@/lib/content";
 import { SocialIcon, WhatsAppIcon } from "./Icon";
 import { Wordmark } from "./Wordmark";
 
@@ -12,7 +13,13 @@ export function Footer() {
       <div className="mx-auto grid max-w-6xl gap-12 px-4 py-16 sm:px-6 md:grid-cols-3">
         <div className="flex flex-col items-center gap-4 text-center md:items-start md:text-left">
           <Wordmark size="lg" />
-          <p className="font-display text-lg italic text-cream-200/80">{site.motto}.</p>
+          <p className="font-display text-lg italic leading-snug text-gold-300">
+            {brandSignoff.map((l) => (
+              <span key={l} className="block">
+                {l}
+              </span>
+            ))}
+          </p>
           <a
             href={site.mapsUrl}
             target="_blank"

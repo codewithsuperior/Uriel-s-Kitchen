@@ -1,7 +1,18 @@
 import type { Metadata } from "next";
 import { ImageSlot, PageHero, SectionHeading } from "@/components/ui";
 import { OrderCTA } from "@/components/OrderCTA";
-import { philosophy } from "@/lib/content";
+import { Icon } from "@/components/Icon";
+import {
+  brandLine,
+  brandPhilosophy,
+  chef,
+  coreValues,
+  manifesto,
+  mission,
+  philosophy,
+  purpose,
+  vision,
+} from "@/lib/content";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -28,7 +39,7 @@ export default function OurStory() {
         <div className="mx-auto grid max-w-6xl gap-14 lg:grid-cols-[1fr_1.6fr]">
           <aside className="lg:sticky lg:top-28 lg:self-start">
             <ImageSlot
-              image={{ alt: "Chef Uriel in an elegant chef coat in her kitchen" }}
+              image={{ src: chef.photo, alt: chef.alt }}
               label="Portrait of Chef Uriel"
               className="aspect-[4/5]"
               sizes="(min-width: 1024px) 35vw, 100vw"
@@ -128,6 +139,79 @@ export default function OurStory() {
               <p className="mt-3 leading-relaxed text-ink/75">{p.text}</p>
             </div>
           ))}
+        </div>
+        <div className="mx-auto mt-14 max-w-3xl space-y-5 text-center text-lg leading-relaxed text-ink/80">
+          {brandPhilosophy.map((para) => (
+            <p key={para.slice(0, 24)}>{para}</p>
+          ))}
+        </div>
+      </section>
+
+      {/* Vision & Mission */}
+      <section className="px-4 py-24">
+        <SectionHeading eyebrow="Why we exist" title={brandLine} />
+        <div className="mx-auto mt-14 grid max-w-6xl gap-6 md:grid-cols-2">
+          {[
+            { icon: "eye" as const, title: "Our Vision", text: vision, tone: "bg-forest-900" },
+            { icon: "target" as const, title: "Our Mission", text: mission, tone: "bg-burgundy-900" },
+          ].map((b) => (
+            <article key={b.title} className={`bg-motif ${b.tone} p-10 text-cream-100`}>
+              <span className="flex h-14 w-14 items-center justify-center rounded-full border border-gold-500 text-gold-400">
+                <Icon name={b.icon} className="h-6 w-6" />
+              </span>
+              <h3 className="mt-6 font-display text-3xl font-semibold text-gold-400">{b.title}</h3>
+              <p className="mt-4 text-lg leading-relaxed text-cream-200/90">{b.text}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* Core values */}
+      <section className="bg-cream-100 px-4 py-24">
+        <SectionHeading eyebrow="What guides us" title="Our Core Values" />
+        <ul className="mx-auto mt-14 grid max-w-6xl gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {coreValues.map((v, i) => (
+            <li
+              key={v.title}
+              className={`bg-white p-7 text-center shadow-sm ${i === coreValues.length - 1 ? "sm:col-span-2 lg:col-span-1" : ""}`}
+            >
+              <span
+                className={`mx-auto flex h-14 w-14 items-center justify-center rounded-full text-cream-50 ${
+                  i % 2 ? "bg-burgundy-800" : "bg-forest-800"
+                }`}
+              >
+                <Icon name={v.icon} className="h-6 w-6" />
+              </span>
+              <h3 className="mt-4 text-sm font-semibold uppercase tracking-[0.2em] text-burgundy-900">{v.title}</h3>
+              <p className="mt-3 text-sm leading-relaxed text-ink/75">{v.text}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* Purpose & Manifesto */}
+      <section className="bg-motif bg-burgundy-950 px-4 py-24 text-cream-100">
+        <div className="mx-auto max-w-3xl text-center">
+          <p className="text-xs font-semibold uppercase tracking-[0.35em] text-gold-400">Our purpose</p>
+          <p className="mt-5 font-display text-3xl italic leading-snug text-cream-50 sm:text-4xl">{purpose}</p>
+        </div>
+        <div className="mx-auto mt-20 max-w-5xl">
+          <SectionHeading eyebrow="What we stand for" title="Our Manifesto" tone="dark" />
+          <ul className="mt-12 grid gap-6 md:grid-cols-2">
+            {manifesto.beliefs.map((b) => (
+              <li key={b.slice(0, 24)} className="flex gap-4 border-l-2 border-gold-500/60 pl-5 leading-relaxed text-cream-200/90">
+                <Icon name="heart" className="mt-1 h-4 w-4 shrink-0 text-gold-400" />
+                {b}
+              </li>
+            ))}
+          </ul>
+          <div className="mt-14 text-center font-display text-2xl leading-relaxed sm:text-3xl">
+            {manifesto.closing.map((l, i) => (
+              <p key={l} className={i === manifesto.closing.length - 1 ? "mt-3 italic text-gold-400" : "text-cream-50"}>
+                {l}
+              </p>
+            ))}
+          </div>
         </div>
       </section>
 

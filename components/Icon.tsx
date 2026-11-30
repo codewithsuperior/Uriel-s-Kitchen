@@ -1,6 +1,32 @@
-import { Building2, Heart, Leaf, PartyPopper, Sparkles, UtensilsCrossed, type LucideProps } from "lucide-react";
+import {
+  Building2,
+  Eye,
+  HandHeart,
+  Heart,
+  HeartPulse,
+  Leaf,
+  Lightbulb,
+  PartyPopper,
+  ShieldCheck,
+  Sparkles,
+  Star,
+  Sunrise,
+  Target,
+  Users,
+  UtensilsCrossed,
+  type LucideProps,
+} from "lucide-react";
 
 const icons = {
+  sunrise: Sunrise,
+  star: Star,
+  heartPulse: HeartPulse,
+  handHeart: HandHeart,
+  shield: ShieldCheck,
+  lightbulb: Lightbulb,
+  users: Users,
+  eye: Eye,
+  target: Target,
   heart: Heart,
   leaf: Leaf,
   sparkles: Sparkles,

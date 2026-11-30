@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Check, Plane } from "lucide-react";
 import { Button, ImageSlot, PageHero, SectionHeading } from "@/components/ui";
 import { OrderCTA } from "@/components/OrderCTA";
-import { services, whyChoose } from "@/lib/content";
+import { promise, services, whyChoose } from "@/lib/content";
 import { whatsappLink } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -90,6 +90,19 @@ export default function ServicesPage() {
             From our kitchen to your table, we are committed to serving meals that create beautiful memories.
           </p>
         </SectionHeading>
+        <div className="mx-auto mt-12 max-w-3xl border border-gold-500/40 bg-cream-100 px-8 py-10">
+          <p className="font-display text-2xl text-burgundy-900">{promise.intro}</p>
+          <ul className="mt-6 flex flex-wrap justify-center gap-3">
+            {promise.points.map((p) => (
+              <li
+                key={p}
+                className="inline-flex items-center gap-2 rounded-full bg-forest-900 px-4 py-2 text-sm text-cream-100"
+              >
+                <Check className="h-4 w-4 text-gold-400" aria-hidden /> {p}
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
 
       <OrderCTA />
