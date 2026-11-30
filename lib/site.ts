@@ -5,8 +5,10 @@ export const site = {
   name: "Uriel Cuisine",
   tagline: "A Taste of Haven",
   motto: "Cooked with Passion, Served with Love",
-  // TODO(client): confirm address / service area
-  location: "Agbara, Ogun State, Nigeria",
+  location: "Plot 23, Block 2A, Golden City Estate, Petedo, Agbara, Ogun State",
+  mapsUrl:
+    "https://www.google.com/maps/search/?api=1&query=" +
+    encodeURIComponent("Golden City Estate, Petedo, Agbara, Ogun State, Nigeria"),
   chef: {
     shortName: "Chef Uriel",
     fullName: "Chef Akoje Mary Ukamaka Uriel",

@@ -27,10 +27,11 @@ npm run lint
 ## Before launch (TODO)
 
 - [x] Contact details (phone, WhatsApp, catalogue, email, Threads) in `lib/site.ts`.
-- [ ] Confirm the location in `lib/site.ts`, and add Instagram/Facebook to `site.socials` if wanted.
+- [x] Address: Plot 23, Block 2A, Golden City Estate, Petedo, Agbara.
+- [ ] Add Instagram/Facebook to `site.socials` in `lib/site.ts` if wanted.
 - [ ] Add photos to `public/images/` and set the `src` on the matching `image` entries in `lib/content.ts`. Until a `src` is set, each slot shows a branded placeholder.
 - [ ] Replace the sample testimonials in `lib/content.ts` with real reviews.
-- [ ] Add the logo file (a text wordmark is used for now in `components/Wordmark.tsx`).
+- [x] Logo (`public/images/logo.jpg`; also used as the favicon and social preview via `app/icon.jpg`, `app/apple-icon.jpg`, `app/opengraph-image.jpg`).
 
 ## Deploy
 

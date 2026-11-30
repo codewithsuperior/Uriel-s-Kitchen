@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Mail, Phone } from "lucide-react";
+import { Mail, MapPin, Phone } from "lucide-react";
 import { nav, site, whatsappLink } from "@/lib/site";
 import { SocialIcon, WhatsAppIcon } from "./Icon";
 import { Wordmark } from "./Wordmark";
@@ -13,6 +13,14 @@ export function Footer() {
         <div className="flex flex-col items-center gap-4 text-center md:items-start md:text-left">
           <Wordmark size="lg" />
           <p className="font-display text-lg italic text-cream-200/80">{site.motto}.</p>
+          <a
+            href={site.mapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex max-w-xs items-start gap-2 text-sm text-cream-200/80 hover:text-gold-300"
+          >
+            <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gold-500" aria-hidden /> {site.location}
+          </a>
         </div>
 
         <nav aria-label="Footer" className="text-center md:text-left">

@@ -22,7 +22,7 @@ export default function ContactPage() {
       value: s.handle,
       href: s.url as string | undefined,
     })),
-    { icon: <MapPin className="h-6 w-6" aria-hidden />, label: "Location", value: site.location, href: undefined },
+    { icon: <MapPin className="h-6 w-6" aria-hidden />, label: "Location", value: site.location, href: site.mapsUrl },
   ];
 
   return (
@@ -40,7 +40,7 @@ export default function ContactPage() {
                   {c.icon}
                 </span>
                 <span className="mt-4 text-xs font-semibold uppercase tracking-[0.3em] text-forest-700">{c.label}</span>
-                <span className="mt-1 break-all font-display text-xl text-burgundy-900">{c.value}</span>
+                <span className="mt-1 break-words font-display text-xl text-burgundy-900">{c.value}</span>
               </>
             );
             const cls =

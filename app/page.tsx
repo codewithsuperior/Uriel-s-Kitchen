@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight, Check, Quote } from "lucide-react";
 import { Button, ImageSlot, SectionHeading } from "@/components/ui";
 import { Icon } from "@/components/Icon";
+import { Logo } from "@/components/Wordmark";
 import { OrderCTA } from "@/components/OrderCTA";
 import {
   experience,
@@ -22,12 +23,17 @@ export default function Home() {
         <ImageSlot image={hero.image} className="absolute inset-0" sizes="100vw" priority />
         <div className="absolute inset-0 bg-gradient-to-b from-burgundy-950/85 via-burgundy-900/75 to-burgundy-950/95" aria-hidden />
         <div className="relative z-10 mx-auto max-w-3xl px-4 pb-16 pt-32 text-center">
-          <p className="mb-5 text-xs font-semibold uppercase tracking-[0.5em] text-cream-200/85">Welcome to</p>
-          <h1 className="font-display text-6xl font-semibold leading-none tracking-wide text-gold-400 sm:text-7xl md:text-8xl">
-            {site.name}
+          <p className="mb-6 text-xs font-semibold uppercase tracking-[0.5em] text-cream-200/85">Welcome to</p>
+          <h1>
+            <span className="sr-only">
+              {site.name}: {site.tagline}
+            </span>
+            <Logo
+              size={300}
+              priority
+              className="mx-auto h-56 w-56 shadow-2xl shadow-black/50 ring-1 ring-gold-500/50 sm:h-72 sm:w-72"
+            />
           </h1>
-          <p className="mt-5 font-display text-2xl italic text-cream-100 sm:text-3xl">{site.tagline}</p>
-          <span className="gold-rule mx-auto mt-6" aria-hidden />
           <p className="mt-6 text-xs font-semibold uppercase tracking-[0.35em] text-gold-300">{site.motto}</p>
           <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-cream-200/90">{hero.intro}</p>
           <div className="mt-10 flex flex-wrap justify-center gap-4">
