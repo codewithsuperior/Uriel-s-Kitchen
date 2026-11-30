@@ -558,6 +558,25 @@ export const monthlyRotation = [
   },
 ] as const;
 
+/**
+ * Photos for rotation meals, keyed by the exact meal name above. Meals without
+ * a photo show a branded placeholder; add an entry here when a photo arrives.
+ */
+export const rotationPhotos: Partial<Record<string, { src: string; alt: string }>> = {
+  "Yam Porridge & Boiled Fish": { src: "/images/dishes/porridge-yam-hotpot.jpg", alt: "Herb-infused yam porridge" },
+  "White Rice & Banga Stew with Offal": { src: "/images/dishes/delta-banga-stew.jpg", alt: "Banga stew in a black bowl" },
+  "White Soup with Offal & Swallow": { src: "/images/dishes/ofe-nsala.jpg", alt: "White soup with assorted offal" },
+  "Chicken Curry Sauce with Rice & Fried Plantain": {
+    src: "/images/dishes/curry-chicken-basmati.jpg",
+    alt: "Chicken curry sauce with rice",
+  },
+  "Pineapple Fried Rice & Peppered Goat Meat": {
+    src: "/images/dishes/plate-top-down.jpg",
+    alt: "Pineapple fried rice served in a pineapple",
+  },
+  "Oha Soup with Offal & Swallow": { src: "/images/dishes/oha-executive-blend.jpg", alt: "Oha soup with offal" },
+};
+
 /* ---------- Chef Uriel's training & certifications ---------- */
 
 export const certifications = [
