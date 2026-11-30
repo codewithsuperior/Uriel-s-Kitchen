@@ -23,8 +23,6 @@ import {
 } from "@/lib/content";
 import { site, whatsappLink } from "@/lib/site";
 
-const realTestimonials = testimonials.filter((t) => !t.placeholder);
-
 export default function Home() {
   return (
     <>
@@ -296,18 +294,18 @@ export default function Home() {
         </p>
       </section>
 
-      {/* 7. Testimonials: shown only once real reviews are added in lib/content.ts */}
-      {realTestimonials.length > 0 && (
+      {/* 7. Testimonials */}
+      {testimonials.length > 0 && (
       <section className="bg-cream-100 px-4 py-16 sm:py-24">
         <SectionHeading eyebrow="Kind words" title="What Our Customers Say" />
-        <div className="mx-auto mt-10 sm:mt-14 grid max-w-6xl gap-6 md:grid-cols-3">
-          {realTestimonials.map((t, i) => (
-            <figure key={i} className="relative flex flex-col bg-white p-8 shadow-sm">
+        <div className="mx-auto mt-10 max-w-6xl gap-6 sm:mt-14 md:columns-2 lg:columns-3">
+          {testimonials.map((t, i) => (
+            <figure key={i} className="relative mb-6 flex break-inside-avoid flex-col bg-white p-8 shadow-sm">
               <Quote className="h-8 w-8 text-gold-500" aria-hidden />
               <blockquote className="mt-4 flex-1 font-display text-xl italic leading-snug text-ink/85">{t.quote}</blockquote>
               <figcaption className="mt-6 border-t border-cream-200 pt-4">
                 <p className="font-semibold text-burgundy-900">{t.name}</p>
-                <p className="text-xs uppercase tracking-[0.2em] text-forest-700">{t.detail}</p>
+                {t.detail && <p className="text-xs uppercase tracking-[0.2em] text-forest-700">{t.detail}</p>}
               </figcaption>
             </figure>
           ))}

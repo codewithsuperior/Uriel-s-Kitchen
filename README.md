@@ -34,7 +34,7 @@ npm run lint
 - [ ] Confirm the TikTok URL (`tiktok.com/@urielcuisine`).
 - [ ] Top-down dish photo for the spinning hero plate: set `hero.plate.src` in `lib/content.ts`.
 - [ ] Add photos to `public/images/` and set the `src` on the matching `image` entries in `lib/content.ts`. Until a `src` is set, each slot shows a branded placeholder.
-- [ ] Replace the sample testimonials in `lib/content.ts` with real reviews.
+- [x] Replace the sample testimonials in `lib/content.ts` with real reviews.
 - [x] Logo (`public/images/logo.jpg`; also used as the favicon and social preview via `app/icon.jpg`, `app/apple-icon.jpg`, `app/opengraph-image.jpg`).
 
 ## Deploy
