@@ -28,7 +28,7 @@ npm run lint
 
 - [x] Contact details (phone, WhatsApp, catalogue, email, Threads) in `lib/site.ts`.
 - [x] Address: Plot 23, Block 2A, Golden City Estate, Petedo, Agbara.
-- [x] Socials: Instagram, Facebook, Threads (@urielcuisine). Check the Instagram/Facebook URLs open the right pages.
+- [x] Socials: Instagram, Facebook, Threads (@urielcuisine). Instagram confirmed; check the Facebook URL opens the right page.
 - [x] Chef photo (`public/images/chef-uriel.jpg`).
 - [ ] Top-down dish photo for the spinning hero plate: set `hero.plate.src` in `lib/content.ts`.
 - [ ] Add photos to `public/images/` and set the `src` on the matching `image` entries in `lib/content.ts`. Until a `src` is set, each slot shows a branded placeholder.
