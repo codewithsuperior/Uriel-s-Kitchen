@@ -553,10 +553,34 @@ export const monthlyRotation = [
       "Pineapple Fried Rice & Peppered Goat Meat",
       "Creamy Peppered Chicken Sauce with Butter Rice",
       "Oha Soup with Offal & Swallow",
-      "Suya Spiced Grilled Chicken & Smokey Jollof Rice",
+      "Suya Spiced Grilled Turkey & Smokey Jollof Rice",
     ],
   },
 ] as const;
+
+/**
+ * Photos for rotation meals, keyed by the exact meal name above. Meals without
+ * a photo show a branded placeholder; add an entry here when a photo arrives.
+ */
+export const rotationPhotos: Partial<Record<string, { src: string; alt: string }>> = {
+  "Agoyin Beans, Plantain & Fish": { src: "/images/dishes/agoyin-beans.jpg", alt: "Mashed Agoyin beans with palm oil sauce" },
+  "Yam Porridge & Boiled Fish": { src: "/images/dishes/porridge-yam-hotpot.jpg", alt: "Herb-infused yam porridge" },
+  "White Rice & Banga Stew with Offal": { src: "/images/dishes/delta-banga-stew.jpg", alt: "Banga stew in a black bowl" },
+  "White Soup with Offal & Swallow": { src: "/images/dishes/ofe-nsala.jpg", alt: "White soup with assorted offal" },
+  "Chicken Curry Sauce with Rice & Fried Plantain": {
+    src: "/images/dishes/curry-chicken-basmati.jpg",
+    alt: "Chicken curry sauce with rice",
+  },
+  "Pineapple Fried Rice & Peppered Goat Meat": {
+    src: "/images/dishes/plate-top-down.jpg",
+    alt: "Pineapple fried rice served in a pineapple",
+  },
+  "Oha Soup with Offal & Swallow": { src: "/images/dishes/oha-executive-blend.jpg", alt: "Oha soup with offal" },
+  "Suya Spiced Grilled Turkey & Smokey Jollof Rice": {
+    src: "/images/dishes/suya-turkey-jollof.jpg",
+    alt: "Smoky jollof rice beside suya-spiced grilled meat",
+  },
+};
 
 /* ---------- Chef Uriel's training & certifications ---------- */
 
@@ -660,7 +684,8 @@ export type Dish = {
   id: string;
   name: string;
   description: string;
-  price: number;
+  /** Leave out while the price is being confirmed; the card then says "Message us for price". */
+  price?: number;
   image: { src: string; alt: string };
   /** Optional accompaniment shown as a small inset photo. */
   side?: { label: string; src: string; alt: string; /** Zoom in to crop borders in the photo. */ zoom?: boolean };
@@ -759,6 +784,44 @@ export const dishes: Dish[] = [
       src: "/images/dishes/pounded-yam.jpg",
       alt: "Smooth folded pounded yam on a black plate",
       zoom: true,
+    },
+  },
+  {
+    id: "suya-turkey-smokey-jollof",
+    name: "Suya Spiced Grilled Turkey & Smokey Jollof Rice",
+    description:
+      "Firewood-infused smoky Jollof rice served with a generous turkey quarter coated in premium, nutty Hausa Suya spice.",
+    price: 15000,
+    image: {
+      src: "/images/dishes/suya-turkey-jollof.jpg",
+      alt: "A tray of smoky jollof rice above a tray of suya-spiced grilled turkey",
+    },
+  },
+  {
+    id: "ofada-rice-stew",
+    name: "Ofada Rice & Assorted Ofada Stew",
+    description:
+      "Bleached-palm-oil tomato and pepper stew packed with diced offal (shaki, kpanmo) and boiled eggs, diced plantains, served with local Ofada rice wrapped in traditional leaves.",
+    price: 15000,
+    image: {
+      src: "/images/dishes/ofada-rice-stew.jpg",
+      alt: "Ofada rice on a leaf with offal stew, boiled egg and fried plantain",
+    },
+  },
+  {
+    id: "honey-glazed-agoyin-beans",
+    name: "Honey Glazed Mashed Agoyin Beans with Peppered Croaker Fish",
+    description:
+      "Silky honey beans puree served with caramelized plantain strips, a premium peppered fish, and an aromatic dark palm oil reduction.",
+    price: 15000,
+    image: {
+      src: "/images/dishes/agoyin-beans.jpg",
+      alt: "Mashed honey beans topped with dark Agoyin palm oil sauce in a white bowl",
+    },
+    side: {
+      label: "With caramelized plantain",
+      src: "/images/dishes/fried-plantain.jpg",
+      alt: "Golden caramelized plantain strips on a wooden tray",
     },
   },
 ];

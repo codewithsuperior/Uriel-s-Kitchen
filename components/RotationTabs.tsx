@@ -1,8 +1,9 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 import { Icon } from "./Icon";
-import { monthlyRotation, weekdays } from "@/lib/content";
+import { monthlyRotation, rotationPhotos, weekdays } from "@/lib/content";
 
 /** The 4-week subscription menu, one week at a time. */
 export function RotationTabs() {
@@ -49,15 +50,29 @@ export function RotationTabs() {
           </div>
         </header>
         <ol className="grid divide-y divide-gold-500/15 sm:grid-cols-5 sm:divide-x sm:divide-y-0">
-          {w.meals.map((meal, i) => (
-            <li key={meal} className="flex items-baseline gap-4 px-5 py-3.5 sm:flex-col sm:gap-2 sm:p-5 sm:text-center">
-              <span className="w-20 shrink-0 text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-gold-400 sm:w-auto">
-                {weekdays[i].slice(0, 3)}
-                <span className="hidden sm:inline">{weekdays[i].slice(3)}</span>
-              </span>
-              <span className="font-display text-lg leading-snug text-cream-50">{meal}</span>
-            </li>
-          ))}
+          {w.meals.map((meal, i) => {
+            const photo = rotationPhotos[meal];
+            return (
+              <li key={meal} className="flex items-center gap-4 px-4 py-3 sm:flex-col sm:items-stretch sm:gap-3 sm:p-4 sm:text-center">
+                {/* Visual reference: dish photo, or a branded placeholder */}
+                <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-full ring-1 ring-gold-500/50 sm:aspect-square sm:h-auto sm:w-full">
+                  {photo ? (
+                    <Image src={photo.src} alt={photo.alt} fill sizes="(min-width: 640px) 180px, 64px" className="object-cover" />
+                  ) : (
+                    <div className="bg-motif flex h-full w-full items-center justify-center bg-forest-900 text-gold-400/70" aria-hidden>
+                      <Icon name={w.icon} className="h-6 w-6 sm:h-8 sm:w-8" />
+                    </div>
+                  )}
+                </div>
+                <div className="sm:flex sm:flex-col sm:gap-1">
+                  <span className="block text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-gold-400">
+                    {weekdays[i]}
+                  </span>
+                  <span className="font-display text-lg leading-snug text-cream-50">{meal}</span>
+                </div>
+              </li>
+            );
+          })}
         </ol>
       </article>
     </div>
