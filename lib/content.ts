@@ -11,7 +11,10 @@ export const hero = {
     "Authentic Nigerian favourites and continental delights, crafted with love.",
   image: { src: undefined, alt: "A beautifully arranged Nigerian meal on a luxury dining table" } as ImageRef,
   /** Top-down dish photo for the spinning plate. Without `src`, a decorative charger plate shows. */
-  plate: { src: "/images/dishes/plate-top-down.jpg", alt: "Pineapple fried rice with prawns served in a pineapple" } as ImageRef,
+  plate: {
+    src: "/images/dishes/curry-chicken-basmati.jpg",
+    alt: "Golden chicken curry with carrots and bell peppers beside Basmati rice",
+  } as ImageRef,
 };
 
 export const chef = {
@@ -712,6 +715,33 @@ export const dishes: Dish[] = [
       src: "/images/dishes/pounded-yam.jpg",
       alt: "Smooth folded pounded yam on a black plate",
       zoom: true,
+    },
+  },
+  {
+    id: "gourmet-curry-basmati",
+    name: "Gourmet Curry Sauce Blend with Aromatic Basmati Rice",
+    description:
+      "A velvety golden curry sauce loaded with tender, juicy pan-seared chicken breast slices, carrots, and bell peppers over a bed of steaming-hot Basmati rice.",
+    price: 10000,
+    image: {
+      src: "/images/dishes/curry-chicken-basmati.jpg",
+      alt: "Golden chicken curry with carrots and bell peppers beside scoops of Basmati rice in a dark bowl",
+    },
+  },
+  {
+    id: "royal-bitterleaf-soup",
+    name: "Royal Bitterleaf Soup & Traditional Fufu",
+    description:
+      "Deeply traditional, perfectly washed rich Bitterleaf soup (Ofe Onugbu) cooked with stockfish, smoked fish, and tender beef. Served with smooth fufu.",
+    price: 15000,
+    image: {
+      src: "/images/dishes/bitterleaf-soup.jpg",
+      alt: "Rich Ofe Onugbu bitterleaf soup with stockfish, smoked fish and beef in a bowl",
+    },
+    side: {
+      label: "Served with smooth fufu",
+      src: "/images/dishes/fufu.jpg",
+      alt: "Smooth, stretchy fufu being turned in a pan",
     },
   },
 ];

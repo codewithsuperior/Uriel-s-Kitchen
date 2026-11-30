@@ -37,6 +37,30 @@ export function SpinningPlate({ src, alt, degreesPerPixel = 0.3 }: { src?: strin
       <div className="absolute -inset-2 rounded-full border border-gold-500/30" aria-hidden />
 
       <div ref={plate} className="absolute inset-0 will-change-transform" role="img" aria-label={alt}>
+        {src ? (
+          /* Dish photo fills the whole circle, framed by a thin gold ring */
+          <div className="absolute inset-0 overflow-hidden rounded-full shadow-[0_25px_35px_rgba(0,0,0,0.55)] ring-4 ring-gold-500/80">
+            <Image
+              src={src}
+              alt=""
+              fill
+              priority
+              sizes="(min-width: 1024px) 520px, 90vw"
+              className="object-cover object-[50%_50%]"
+            />
+          </div>
+        ) : (
+          <DecorativePlate />
+        )}
+      </div>
+    </div>
+  );
+}
+
+/** Gold-and-burgundy charger plate shown when there is no dish photo. */
+function DecorativePlate() {
+  return (
+    <>
         {/* Charger rim */}
         <svg viewBox="0 0 400 400" className="absolute inset-0 h-full w-full drop-shadow-[0_25px_35px_rgba(0,0,0,0.55)]" aria-hidden>
           <defs>
@@ -75,20 +99,15 @@ export function SpinningPlate({ src, alt, degreesPerPixel = 0.3 }: { src?: strin
 
         {/* Dish well */}
         <div className="absolute inset-[24%] overflow-hidden rounded-full bg-gradient-to-br from-cream-100 to-cream-200 shadow-[inset_0_6px_18px_rgba(0,0,0,0.35)]">
-          {src ? (
-            <Image src={src} alt="" fill sizes="(min-width: 1024px) 260px, 50vw" className="object-cover" />
-          ) : (
-            <div className="flex h-full w-full items-center justify-center">
-              <svg viewBox="0 0 100 100" className="h-2/5 w-2/5 text-burgundy-700/70" aria-hidden>
-                <g fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
-                  <path d="M30 20v22a8 8 0 0 0 16 0V20M38 20v60" />
-                  <path d="M66 20c-8 4-10 16-10 26 0 6 4 8 10 8v26" />
-                </g>
-              </svg>
-            </div>
-          )}
+          <div className="flex h-full w-full items-center justify-center">
+            <svg viewBox="0 0 100 100" className="h-2/5 w-2/5 text-burgundy-700/70" aria-hidden>
+              <g fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
+                <path d="M30 20v22a8 8 0 0 0 16 0V20M38 20v60" />
+                <path d="M66 20c-8 4-10 16-10 26 0 6 4 8 10 8v26" />
+              </g>
+            </svg>
+          </div>
         </div>
-      </div>
-    </div>
+    </>
   );
 }
