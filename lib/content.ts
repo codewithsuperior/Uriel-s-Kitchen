@@ -1,0 +1,530 @@
+/**
+ * Site copy, kept as data so pages stay presentational.
+ * Image paths point at /public/images. Leave `image` undefined to show a
+ * styled placeholder; drop the real photo in and set the path to use it.
+ */
+
+export type ImageRef = { src?: string; alt: string };
+
+export const hero = {
+  intro:
+    "Authentic Nigerian favourites, African flavours, and continental delights crafted with love and excellence.",
+  image: { src: undefined, alt: "A beautifully arranged Nigerian meal on a luxury dining table" } as ImageRef,
+  /** Top-down dish photo for the spinning plate. Without `src`, a decorative charger plate shows. */
+  plate: { src: undefined, alt: "A signature Uriel Cuisine dish on a gold-rimmed plate" } as ImageRef,
+};
+
+export const chef = {
+  photo: "/images/chef-uriel.jpg",
+  alt: "Chef Uriel smiling in her white Uriel Cuisine chef coat and burgundy apron",
+};
+
+export const experience = [
+  {
+    icon: "heart",
+    title: "Crafted With Love",
+    text: "Every meal is prepared with care, passion, and attention.",
+  },
+  {
+    icon: "leaf",
+    title: "Authentic Flavours",
+    text: "Celebrating Nigerian heritage while embracing global cuisine.",
+  },
+  {
+    icon: "sparkles",
+    title: "Premium Experience",
+    text: "Beautiful presentation from our kitchen to your table.",
+  },
+] as const;
+
+export type MenuCategory = {
+  slug: string;
+  title: string;
+  blurb: string;
+  items: { name: string; image: ImageRef }[];
+};
+
+export const featuredMenu: MenuCategory[] = [
+  {
+    slug: "taste-of-nigeria",
+    title: "Taste of Nigeria",
+    blurb: "Cherished Igbo delicacies and Nigerian classics, made the way home tastes.",
+    items: [
+      { name: "Igbo Soups", image: { alt: "Traditional Igbo soup" } },
+      { name: "Traditional Dishes", image: { alt: "Traditional Nigerian dish" } },
+      { name: "Rice Dishes", image: { alt: "Nigerian rice dish" } },
+      { name: "Swallows", image: { alt: "Swallow served with soup" } },
+    ],
+  },
+  {
+    slug: "continental",
+    title: "Continental Favourites",
+    blurb: "Thoughtfully crafted meals from different cuisines, finished with our signature touch.",
+    items: [
+      { name: "Pasta Dishes", image: { alt: "Plated pasta dish" } },
+      { name: "Grilled Meals", image: { alt: "Grilled meal" } },
+      { name: "Modern Cuisine", image: { alt: "Modern plated cuisine" } },
+    ],
+  },
+  {
+    slug: "signature-packages",
+    title: "Signature Packages",
+    blurb: "Elegant trays and boxes for celebrations, offices, and gifting.",
+    items: [
+      { name: "Event Trays", image: { alt: "Catering event trays" } },
+      { name: "Premium Boxes", image: { alt: "Premium meal boxes" } },
+      { name: "Corporate Meals", image: { alt: "Corporate meal packs" } },
+    ],
+  },
+];
+
+export const signatureMeals = [
+  { title: "Traditional Igbo Delicacies", text: "Rich soups and heritage recipes passed down and perfected." },
+  { title: "Nigerian Rice Dishes", text: "Jollof, fried rice, ofada and more, cooked with our own spice blends." },
+  { title: "Soups & Swallows", text: "Hearty, comforting soups paired with your favourite swallow." },
+  { title: "Continental Meals", text: "Pastas, grills and modern plates with a refined finish." },
+  { title: "Special Occasion Meals", text: "Celebration-worthy dishes for the moments that matter." },
+  { title: "Corporate Catering Packages", text: "Reliable, beautifully packed meals for teams and events." },
+  { title: "Premium Home-Style Dining", text: "Private dining experiences with warmth and elegance." },
+];
+
+export const lunchPlan = {
+  title: "Weekday Lunch Subscription",
+  location: "Agbara",
+  text: "For busy professionals in Agbara. We deliver fresh meals, homemade zobo, and fruit daily.",
+  includes: ["A freshly prepared lunch", "Homemade zobo", "Fresh fruit"],
+  schedule: "Monday to Friday",
+};
+
+export const homeServices = [
+  { icon: "utensils", title: "Personal Meals", text: "For everyday enjoyment" },
+  { icon: "party", title: "Events & Celebrations", text: "For unforgettable moments" },
+  { icon: "building", title: "Corporate Catering", text: "For businesses and organisations" },
+  { icon: "heart", title: "Premium Meal Plans", text: "For convenience and quality" },
+] as const;
+
+export const services = [
+  {
+    id: "everyday-meals",
+    title: "Everyday Meals",
+    text: "Delicious, freshly prepared meals for individuals and families who desire quality food without the stress of cooking.",
+    list: [] as string[],
+    cta: "Order a Meal",
+    message: "Hello Uriel Cuisine! I'd like to order a meal.",
+  },
+  {
+    id: "meal-plans",
+    title: "Meal Plans",
+    text: "Convenient weekly meal solutions designed for busy professionals and families, including our weekday lunch subscription in Agbara: fresh meals, homemade zobo, and fruit delivered daily.",
+    list: ["Weekday lunch delivery in Agbara", "Fresh meals, homemade zobo & fruit", "Weekly plans for families"],
+    cta: "Ask About Meal Plans",
+    message: "Hello Uriel Cuisine! I'd like to know more about your meal plans.",
+  },
+  {
+    id: "catering",
+    title: "Event Catering & Hospitality",
+    text: "Elegant food experiences, with warm and refined hospitality, for:",
+    list: ["Birthdays", "Weddings", "Corporate events", "Celebrations", "Private gatherings"],
+    cta: "Book Catering",
+    message: "Hello Uriel Cuisine! I'd like to book catering for an event.",
+  },
+  {
+    id: "private-dining",
+    title: "African Fusion & Private Dining",
+    text: "African fusion meals and intimate private dining, creating warm and refined culinary experiences. Available for booking and travel.",
+    list: [] as string[],
+    cta: "Book Private Dining",
+    message: "Hello Uriel Cuisine! I'd like to book a private dining experience.",
+  },
+  {
+    id: "desserts-drinks",
+    title: "Cakes, Small Chops, Desserts & Drinks",
+    text: "Professionally trained in baking, pastries, desserts and drinks, we bring the finishing touches to your celebrations and events.",
+    list: ["Celebration cakes & cupcakes", "Small chops platters", "Parfaits, yoghurts & ice cream", "Zobo, Chapman, smoothies & mocktails", "Barbecue & grills"],
+    cta: "Order Treats & Drinks",
+    message: "Hello Uriel Cuisine! I'd like to order cakes, small chops, desserts or drinks.",
+  },
+];
+
+export const packaging: { label: string; image: ImageRef }[] = [
+  { label: "Burgundy bags, gold logo", image: { alt: "Burgundy paper bag with gold Uriel Cuisine logo" } },
+  { label: "Cream food boxes", image: { alt: "Cream food boxes" } },
+  { label: "Appreciation cards", image: { alt: "Handwritten appreciation card" } },
+  { label: "The chef's signature", image: { alt: "Chef Uriel's signature" } },
+];
+
+/**
+ * TODO(client): replace with real customer reviews (with their permission).
+ * Entries with `placeholder: true` render with a visible "sample" note.
+ */
+export const testimonials = [
+  {
+    quote: "Your customer's words will go here: what they loved about the food, the packaging and the care.",
+    name: "Customer name",
+    detail: "Agbara",
+    placeholder: true,
+  },
+  {
+    quote: "A second review, ideally from a catering or event client, describing the experience on the day.",
+    name: "Customer name",
+    detail: "Event client",
+    placeholder: true,
+  },
+  {
+    quote: "A third review, perhaps from a weekday lunch subscriber, about freshness, the zobo and reliability.",
+    name: "Customer name",
+    detail: "Lunch subscriber",
+    placeholder: true,
+  },
+];
+
+export const philosophy = [
+  { title: "Food carries memories.", text: "Every meal should remind you of warmth, family, and belonging." },
+  { title: "Quality matters.", text: "We carefully select ingredients and prepare every dish with attention to detail." },
+  { title: "Love is the secret ingredient.", text: "Our meals are cooked with passion and served with genuine care." },
+];
+
+export const whyChoose = [
+  "A variety of delicious flavours",
+  "Premium presentation",
+  "Freshly prepared meals",
+  "Attention to detail",
+  "Heartfelt customer experience",
+  "A taste of tradition with a modern touch",
+];
+
+/* ---------- Brand foundation ---------- */
+
+export const brandLine = "Serving Health. Sharing Love. Inspiring Hope.";
+export const brandSignoff = ["Nourishing Lives.", "Inspiring Hope.", "Sharing Love."];
+export const brandBadge = ["Made with love", "Served with purpose"];
+
+export const vision =
+  "To become the world's most trusted purpose-driven culinary brand, transforming lives through healthy, exceptional meals that nourish the body, inspire the soul, and bring people together in love, one table, one family, and one community at a time.";
+
+export const mission =
+  "At Uriel Cuisine, our mission is to promote good health through wholesome, intentionally prepared meals made with excellence and divine guidance. We create nourishing food experiences that inspire wellness, joy, and bring people together in love.";
+
+export const purpose =
+  "To nourish lives, inspire healthier living, and strengthen relationships by serving exceptional meals prepared with love, excellence, and divine guidance.";
+
+export const brandPhilosophy = [
+  "We believe that food is one of God's greatest gifts to humanity. It has the power to heal, nourish, comfort, celebrate, and unite people across cultures and generations.",
+  "At Uriel Cuisine, cooking is not merely a profession, it is a calling. Every recipe is thoughtfully crafted, every ingredient carefully selected, and every meal prepared with excellence, integrity, and compassion. We seek God's wisdom in what we create because we believe true nourishment begins with purpose.",
+  "Our goal is to enrich lives by serving meals that promote health, restore strength, and create lasting memories around the table.",
+];
+
+export const coreValues = [
+  { icon: "sunrise", title: "Divine Guidance", text: "We seek God's wisdom in every decision, ensuring that our work reflects integrity, purpose, and compassion." },
+  { icon: "star", title: "Excellence", text: "We pursue the highest standards in food quality, presentation, hygiene, and customer service." },
+  { icon: "heartPulse", title: "Health & Wellness", text: "We are committed to preparing balanced, wholesome meals using quality ingredients that support healthier living." },
+  { icon: "handHeart", title: "Love & Hospitality", text: "Every customer is welcomed with warmth, respect, and genuine care, making each meal a memorable experience." },
+  { icon: "shield", title: "Integrity", text: "We are honest, transparent, and accountable in every interaction with our customers, partners, and employees." },
+  { icon: "lightbulb", title: "Innovation", text: "We continually refine our recipes, services, and processes to exceed customer expectations." },
+  { icon: "users", title: "Community", text: "We believe meals create meaningful connections and strengthen families, friendships, workplaces, and communities." },
+] as const;
+
+export const promise = {
+  intro: "Every meal from Uriel Cuisine is intentionally prepared to be:",
+  points: [
+    "Fresh",
+    "Healthy",
+    "Hygienic",
+    "Beautifully presented",
+    "Rich in authentic flavour",
+    "Delivered with care",
+    "Worthy of your trust",
+  ],
+};
+
+export const manifesto = {
+  beliefs: [
+    "We believe food is more than nourishment, it is an expression of love, a source of healing, and a bridge that brings people together.",
+    "We believe every meal should be prepared with care, every ingredient chosen with purpose, and every customer served with dignity.",
+    "We refuse to compromise on quality because excellence honors both our customers and our calling.",
+    "We choose freshness over shortcuts, integrity over convenience, and service over self-interest.",
+    "Whether serving a family at home, a busy professional, or a corporate team, we strive to create moments that remind people they are valued.",
+  ],
+  closing: [
+    "At Uriel Cuisine, we do more than cook.",
+    "We nourish. We serve. We bring people together.",
+    "This is our purpose. This is our promise.",
+    "This is A Taste of Haven.",
+  ],
+};
+
+/* ---------- Menu & subscriptions (from the Uriel Cuisine menu flyer) ---------- */
+
+export type FoodBowl = {
+  id: string;
+  icon: "soup" | "stew" | "rice" | "comfort" | "healthy" | "cake" | "iceCream" | "drink" | "grill";
+  title: string;
+  items: string[];
+  extraLabel?: string;
+  extras?: string[];
+};
+
+export const foodBowls: FoodBowl[] = [
+  {
+    id: "soup-bowls",
+    icon: "soup",
+    title: "Soup Bowls",
+    items: [
+      "Egusi Soup",
+      "Ogbono Soup",
+      "Afang Soup",
+      "Oha Soup",
+      "Banga Soup",
+      "Bitterleaf Soup",
+      "Vegetable Soup",
+      "Fisherman's Soup",
+      "Okra Soup",
+      "White Soup (Ofe Nsala)",
+    ],
+    extraLabel: "Served with",
+    extras: ["Pounded Yam", "Eba", "Semovita", "Wheat", "Fufu", "Amala"],
+  },
+  {
+    id: "stew-bowls",
+    icon: "stew",
+    title: "Stew Bowls",
+    items: [
+      "Tomato Beef Stew",
+      "Chicken Stew",
+      "Turkey Stew",
+      "Assorted Meat Stew",
+      "Goat Meat Stew",
+      "Ayamase (Designer Stew)",
+      "Banga Stew",
+      "Native Palm Oil Stew",
+    ],
+    extraLabel: "Served with",
+    extras: ["White Rice", "Yam", "Plantain", "Boiled Potatoes"],
+  },
+  {
+    id: "rice-bowls",
+    icon: "rice",
+    title: "Rice Bowls",
+    items: [
+      "Classic Jollof Rice",
+      "Party Jollof Rice",
+      "Fried Rice",
+      "Coconut Rice",
+      "Native Rice",
+      "Ofada Rice & Ayamase",
+      "Basmati Rice with Pepper Sauce",
+      "Seafood Rice",
+      "Vegetable Rice",
+    ],
+    extraLabel: "Add-ons",
+    extras: ["Grilled Chicken", "Peppered Turkey", "Beef", "Goat Meat", "Fish", "Prawns", "Boiled Egg", "Plantain"],
+  },
+  {
+    id: "comfort-bowls",
+    icon: "comfort",
+    title: "Comfort Bowls",
+    items: [
+      "Yam Porridge (Asaro)",
+      "Beans Porridge",
+      "Porridge Plantain",
+      "Ofada Sauce Bowl",
+      "Ewa Agoyin",
+      "Spaghetti Stir Fry",
+      "Noodles Special",
+    ],
+  },
+  {
+    id: "healthy-bowls",
+    icon: "healthy",
+    title: "Healthy Bowls",
+    items: ["Grilled Chicken Salad Bowl", "Quinoa & Vegetable Bowl", "Brown Rice Bowl", "Protein Bowl", "Fresh Fruit Bowl"],
+  },
+];
+
+export const subscriptionPlans = [
+  {
+    id: "lite",
+    name: "Lite",
+    price: 25000,
+    tagline: "Perfect for light eaters or simple lifestyles.",
+    tone: "forest",
+  },
+  {
+    id: "standard",
+    name: "Standard",
+    price: 35000,
+    tagline: "Balanced meals for a healthy everyday lifestyle.",
+    tone: "burgundy",
+    featured: true,
+  },
+  {
+    id: "elite",
+    name: "Elite",
+    price: 50000,
+    tagline: "Premium experience for those who expect the best.",
+    tone: "gold",
+  },
+] as const;
+
+export const planFeatures = ["Nutritious meals", "Reliable delivery", "Flexible plan"];
+
+export const trustPoints = [
+  { icon: "leaf", label: "Fresh ingredients" },
+  { icon: "shield", label: "Hygienic preparation" },
+  { icon: "star", label: "Quality you can trust" },
+  { icon: "heart", label: "Made with love" },
+] as const;
+
+export function naira(amount: number) {
+  return `₦${amount.toLocaleString("en-NG")}`;
+}
+
+/** Weekdays monthly subscription menu: a 4-week rotation, Monday to Friday. */
+export const weekdays = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"] as const;
+
+export const monthlyRotation = [
+  {
+    week: 1,
+    theme: "Comfort Nigerian Classic",
+    icon: "stew",
+    meals: [
+      "Jollof Rice, Chicken & Coleslaw",
+      "Agoyin Beans, Plantain & Fish",
+      "Fried Rice, Moimoi & Turkey",
+      "Yam Porridge & Boiled Fish",
+      "Vegetable Soup, Semo & Chilled Zobo",
+    ],
+  },
+  {
+    week: 2,
+    theme: "Family Favourite",
+    icon: "heart",
+    meals: [
+      "Coconut Rice & Grilled Turkey",
+      "White Rice & Banga Stew with Offal",
+      "Jollof Spaghetti & Chicken",
+      "Beans Porridge with Smoked Fish",
+      "Afang Soup, Fufu & Goat Meat",
+    ],
+  },
+  {
+    week: 3,
+    theme: "Regional Specialty",
+    icon: "sunrise",
+    meals: [
+      "Native Jollof Rice with Goat Meat",
+      "White Rice with Vegetable Sauce & Chicken",
+      "Beans & Yam Porridge with Smoked Fish",
+      "White Soup with Offal & Swallow",
+      "Chicken Curry Sauce with Rice & Fried Plantain",
+    ],
+  },
+  {
+    week: 4,
+    theme: "Chef's Special",
+    icon: "crown",
+    meals: [
+      "Coconut Seafood Rice with Grilled Fish",
+      "Pineapple Fried Rice & Peppered Goat Meat",
+      "Creamy Peppered Chicken Sauce with Butter Rice",
+      "Oha Soup with Offal & Swallow",
+      "Suya Spiced Grilled Chicken & Smokey Jollof Rice",
+    ],
+  },
+] as const;
+
+/* ---------- Chef Uriel's training & certifications ---------- */
+
+export const certifications = [
+  {
+    institution: "My Food by Hilda, with Hilda Baci",
+    award: "Certificate of Completion",
+    course: "Record-Breaking Online Cooking Class",
+    detail: "28 July to 1 September 2023",
+    date: "September 2023",
+    icon: "crown",
+    featured: true,
+  },
+  {
+    institution: "Cursa e-learning platform",
+    award: "Certificate of Completion",
+    course: "Basic Food Safety",
+    detail: "Food safety and hygiene course",
+    date: "May 2026",
+    icon: "shield",
+    featured: true,
+  },
+  {
+    institution: "Osas Cakes, Pastries 'n' Event Mgt",
+    award: "Certificate of Completion",
+    course: "Advanced Cake Making, Pastries & Small Chops",
+    detail: "Specialised course",
+    date: "November 2021",
+    icon: "star",
+  },
+  {
+    institution: "Kotide Cakes and More",
+    award: "Certificate of Achievement",
+    course: "Baking & Food Catering Skills",
+    detail: "Intensive training across 100+ recipes and ingredients",
+    date: "September 2021",
+    icon: "stew",
+  },
+  {
+    institution: "Kotide Training World: Master of Desserts & Drinks",
+    award: "Certificate of Achievement",
+    course: "Smoothies, Yoghurts, Fruit Parfaits, Fruit Juice & Ice Cream",
+    detail: "Intensive training across 70+ recipes and ingredients",
+    date: "September 2021",
+    icon: "healthy",
+  },
+  {
+    institution: "Kotide Training World: Master of Desserts & Drinks",
+    award: "Certificate of Achievement",
+    course: "Cocktails, Mocktails, Milkshakes, Chapman, Barbecue Grills & Cupcakes",
+    detail: "Intensive training across 50+ recipes and ingredients",
+    date: "September 2021",
+    icon: "comfort",
+  },
+] as const;
+
+/* ---------- Desserts, drinks & small chops (from Chef Uriel's training) ---------- */
+
+export const treats: FoodBowl[] = [
+  {
+    id: "cakes-small-chops",
+    icon: "cake",
+    title: "Cakes, Pastries & Small Chops",
+    items: ["Celebration Cakes", "Cupcakes", "Pastries", "Small Chops Platters"],
+    extraLabel: "Perfect for",
+    extras: ["Birthdays", "Weddings", "Corporate events", "Gifting"],
+  },
+  {
+    id: "desserts",
+    icon: "iceCream",
+    title: "Desserts",
+    items: ["Fruit Parfaits", "Yoghurts", "Ice Cream", "Fresh Fruit Bowls"],
+  },
+  {
+    id: "drinks",
+    icon: "drink",
+    title: "Drinks",
+    items: [
+      "Homemade Zobo",
+      "Smoothies",
+      "Fresh Fruit Juice",
+      "Milkshakes",
+      "Chapman",
+      "Mocktails",
+      "Cocktails",
+    ],
+    extraLabel: "Great for",
+    extras: ["Events & parties", "Meal add-ons", "Private dining"],
+  },
+  {
+    id: "grills",
+    icon: "grill",
+    title: "Barbecue & Grills",
+    items: ["Barbecue Chicken", "Grilled Fish", "Suya-Spiced Grills", "Barbecue Platters"],
+  },
+];
