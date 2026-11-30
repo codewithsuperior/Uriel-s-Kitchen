@@ -1,74 +1,122 @@
 import type { Metadata } from "next";
-import { Button, ImageSlot, PageHero, SectionHeading } from "@/components/ui";
+import { Button, PageHero, SectionHeading } from "@/components/ui";
+import { Icon } from "@/components/Icon";
 import { OrderCTA } from "@/components/OrderCTA";
-import { featuredMenu, signatureMeals } from "@/lib/content";
+import { foodBowls, naira, subscriptionPlans } from "@/lib/content";
 import { site, whatsappLink } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Our Menu",
   description:
-    "Traditional Igbo delicacies, Nigerian rice dishes, soups and swallows, continental meals, and signature catering packages.",
+    "Signature food bowls: Nigerian soups and swallows, stews, jollof and rice bowls, comfort bowls and healthy bowls.",
 };
+
+const from = Math.min(...subscriptionPlans.map((p) => p.price));
 
 export default function MenuPage() {
   return (
     <>
-      <PageHero eyebrow="Our menu" title="A Variety of Delicious Delicacies">
-        Enjoy beautifully prepared meals inspired by Nigerian traditions, African flavours, and continental favourites.
+      <PageHero eyebrow="Our menu" title="Signature Food Bowls">
+        Beautifully prepared meals inspired by Nigerian traditions, African flavours, and continental favourites.
       </PageHero>
 
-      <section className="px-4 py-24">
-        <SectionHeading eyebrow="Signature meals" title="From Our Kitchen" />
-        <ul className="mx-auto mt-14 grid max-w-6xl gap-px overflow-hidden border border-cream-200 bg-cream-200 sm:grid-cols-2 lg:grid-cols-3">
-          {signatureMeals.map((m) => (
-            <li key={m.title} className="bg-white p-8">
-              <h3 className="font-display text-2xl font-semibold text-burgundy-900">{m.title}</h3>
-              <p className="mt-2 text-ink/70">{m.text}</p>
+      <nav aria-label="Menu sections" className="sticky top-20 z-30 border-b border-cream-200 bg-cream-50/95 backdrop-blur">
+        <ul className="mx-auto flex max-w-6xl gap-2 overflow-x-auto px-4 py-3">
+          {foodBowls.map((b) => (
+            <li key={b.id} className="shrink-0">
+              <a
+                href={`#${b.id}`}
+                className="inline-flex items-center gap-2 rounded-full border border-burgundy-800/20 px-4 py-2 text-xs font-semibold uppercase tracking-[0.15em] text-burgundy-900 hover:border-gold-500 hover:bg-cream-100"
+              >
+                <Icon name={b.icon} className="h-4 w-4 text-gold-600" /> {b.title}
+              </a>
             </li>
           ))}
-          <li className="flex flex-col justify-center bg-forest-900 p-8 text-cream-100">
-            <p className="font-display text-2xl text-gold-400">Something special in mind?</p>
-            <p className="mt-2 text-sm text-cream-200/85">Custom menu options are available for events and special requests.</p>
-          </li>
         </ul>
-        <div className="mt-10 text-center">
+      </nav>
+
+      <div className="px-4 py-20">
+        <div className="mx-auto max-w-5xl space-y-10">
+          {foodBowls.map((bowl, i) => (
+            <section
+              key={bowl.id}
+              id={bowl.id}
+              className={`scroll-mt-40 overflow-hidden border shadow-sm ${
+                i % 2 === 0 ? "border-cream-200 bg-white" : "border-gold-500/30 bg-cream-100"
+              }`}
+            >
+              <div className="grid md:grid-cols-[15rem_1fr]">
+                <header className="bg-motif flex items-center gap-4 bg-burgundy-900 p-8 md:flex-col md:justify-center md:text-center">
+                  <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border-2 border-gold-500 text-gold-400">
+                    <Icon name={bowl.icon} className="h-7 w-7" />
+                  </span>
+                  <h2 className="font-display text-3xl font-semibold text-gold-400">{bowl.title}</h2>
+                </header>
+                <div className="p-8">
+                  <ul className="grid gap-x-6 gap-y-2 sm:grid-cols-2">
+                    {bowl.items.map((item) => (
+                      <li key={item} className="flex items-baseline gap-3 font-display text-xl text-ink">
+                        <span className="h-1.5 w-1.5 shrink-0 translate-y-[-0.2em] rotate-45 bg-gold-500" aria-hidden />
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                  {bowl.extras && (
+                    <div className="mt-6 border-t border-gold-500/30 pt-5">
+                      <p className="text-xs font-semibold uppercase tracking-[0.3em] text-forest-700">{bowl.extraLabel}</p>
+                      <ul className="mt-3 flex flex-wrap gap-2">
+                        {bowl.extras.map((x) => (
+                          <li key={x} className="rounded-full bg-forest-900 px-3 py-1 text-sm text-cream-100">
+                            {x}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                  <div className="mt-7 flex flex-wrap items-center gap-4">
+                    <Button
+                      href={whatsappLink(`Hello Uriel Cuisine! I'd like to order from your ${bowl.title} menu.`)}
+                      variant="burgundy"
+                    >
+                      Order {bowl.title}
+                    </Button>
+                    <span className="text-sm text-ink/60">Message us for today&apos;s prices and availability.</span>
+                  </div>
+                </div>
+              </div>
+            </section>
+          ))}
+        </div>
+      </div>
+
+      {/* Subscription teaser */}
+      <section className="bg-motif bg-forest-900 px-4 py-20 text-center">
+        <SectionHeading eyebrow="Eat well all week" title="Prefer a weekly plan?" tone="dark">
+          Our Lite, Standard and Elite subscriptions start from {naira(from)} a week, with a four-week rotating weekday
+          menu.
+        </SectionHeading>
+        <div className="mt-8">
+          <Button href="/meal-plans">See Plans &amp; Prices</Button>
+        </div>
+      </section>
+
+      {/* Custom & catalogue */}
+      <section className="px-4 py-20 text-center">
+        <SectionHeading eyebrow="Something special in mind?" title="Custom Menus">
+          Custom menu options are available for events and special requests. You can also browse our dishes in our
+          WhatsApp catalogue.
+        </SectionHeading>
+        <div className="mt-8 flex flex-wrap justify-center gap-4">
           <Button href={site.contact.whatsappCatalog} variant="burgundy">
             Browse Our WhatsApp Catalogue
+          </Button>
+          <Button href="/services#catering" variant="outline" className="!text-burgundy-800">
+            Event Catering
           </Button>
         </div>
       </section>
 
-      {featuredMenu.map((cat, i) => (
-        <section
-          key={cat.slug}
-          id={cat.slug}
-          className={`scroll-mt-24 px-4 py-20 ${i % 2 === 0 ? "bg-motif bg-burgundy-900" : "bg-cream-100"}`}
-        >
-          <SectionHeading eyebrow="Featured" title={cat.title} tone={i % 2 === 0 ? "dark" : "light"}>
-            {cat.blurb}
-          </SectionHeading>
-          <ul className={`mx-auto mt-12 grid max-w-6xl grid-cols-2 gap-4 ${cat.items.length === 4 ? "md:grid-cols-4" : "md:grid-cols-3"}`}>
-            {cat.items.map((item) => (
-              <li key={item.name}>
-                <ImageSlot image={item.image} label={item.name} className="aspect-square" sizes="(min-width: 768px) 25vw, 50vw" />
-                <p className={`mt-3 text-center font-display text-xl ${i % 2 === 0 ? "text-cream-50" : "text-burgundy-900"}`}>
-                  {item.name}
-                </p>
-              </li>
-            ))}
-          </ul>
-          <div className="mt-10 text-center">
-            <Button
-              href={whatsappLink(`Hello Uriel Cuisine! I'd like to order from your ${cat.title} menu.`)}
-              variant={i % 2 === 0 ? "gold" : "burgundy"}
-            >
-              Order {cat.title}
-            </Button>
-          </div>
-        </section>
-      ))}
-
-      <OrderCTA title="Planning an event?" text="Tell us about your occasion and we'll craft a custom menu for you." />
+      <OrderCTA />
     </>
   );
 }

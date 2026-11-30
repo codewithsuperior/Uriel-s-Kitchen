@@ -16,6 +16,8 @@ import {
   hero,
   homeServices,
   lunchPlan,
+  naira,
+  subscriptionPlans,
   packaging,
   testimonials,
 } from "@/lib/content";
@@ -138,7 +140,7 @@ export default function Home() {
                   <p className="mt-1 text-sm text-cream-200/80">{cat.blurb}</p>
                 </div>
                 <Link
-                  href={`/menu#${cat.slug}`}
+                  href="/menu"
                   className="inline-flex items-center gap-1 text-xs font-semibold uppercase tracking-[0.2em] text-cream-100 hover:text-gold-300"
                 >
                   See more <ArrowRight className="h-3.5 w-3.5" aria-hidden />
@@ -178,12 +180,16 @@ export default function Home() {
             <h2 className="mt-3 font-display text-4xl font-semibold text-burgundy-900 sm:text-5xl">{lunchPlan.title}</h2>
             <span className="gold-rule mt-5" aria-hidden />
             <p className="mt-5 text-lg leading-relaxed text-ink/80">{lunchPlan.text}</p>
+            <p className="mt-4 font-display text-2xl text-burgundy-800">
+              Lite · Standard · Elite plans, from{" "}
+              <span className="font-semibold">{naira(Math.min(...subscriptionPlans.map((p) => p.price)))}</span> a week
+            </p>
             <div className="mt-8 flex flex-wrap gap-4">
               <Button href={whatsappLink("Hello Uriel Cuisine! I'd like to subscribe to the weekday lunch plan in Agbara.")}>
                 Subscribe on WhatsApp
               </Button>
-              <Button href="/services#meal-plans" variant="burgundy">
-                Learn More
+              <Button href="/meal-plans" variant="burgundy">
+                See Plans &amp; Prices
               </Button>
             </div>
           </div>

@@ -244,3 +244,183 @@ export const manifesto = {
     "This is A Taste of Haven.",
   ],
 };
+
+/* ---------- Menu & subscriptions (from the Uriel Cuisine menu flyer) ---------- */
+
+export type FoodBowl = {
+  id: string;
+  icon: "soup" | "stew" | "rice" | "comfort" | "healthy";
+  title: string;
+  items: string[];
+  extraLabel?: string;
+  extras?: string[];
+};
+
+export const foodBowls: FoodBowl[] = [
+  {
+    id: "soup-bowls",
+    icon: "soup",
+    title: "Soup Bowls",
+    items: [
+      "Egusi Soup",
+      "Ogbono Soup",
+      "Afang Soup",
+      "Oha Soup",
+      "Banga Soup",
+      "Bitterleaf Soup",
+      "Vegetable Soup",
+      "Fisherman's Soup",
+      "Okra Soup",
+      "White Soup (Ofe Nsala)",
+    ],
+    extraLabel: "Served with",
+    extras: ["Pounded Yam", "Eba", "Semovita", "Wheat", "Fufu", "Amala"],
+  },
+  {
+    id: "stew-bowls",
+    icon: "stew",
+    title: "Stew Bowls",
+    items: [
+      "Tomato Beef Stew",
+      "Chicken Stew",
+      "Turkey Stew",
+      "Assorted Meat Stew",
+      "Goat Meat Stew",
+      "Ayamase (Designer Stew)",
+      "Banga Stew",
+      "Native Palm Oil Stew",
+    ],
+    extraLabel: "Served with",
+    extras: ["White Rice", "Yam", "Plantain", "Boiled Potatoes"],
+  },
+  {
+    id: "rice-bowls",
+    icon: "rice",
+    title: "Rice Bowls",
+    items: [
+      "Classic Jollof Rice",
+      "Party Jollof Rice",
+      "Fried Rice",
+      "Coconut Rice",
+      "Native Rice",
+      "Ofada Rice & Ayamase",
+      "Basmati Rice with Pepper Sauce",
+      "Seafood Rice",
+      "Vegetable Rice",
+    ],
+    extraLabel: "Add-ons",
+    extras: ["Grilled Chicken", "Peppered Turkey", "Beef", "Goat Meat", "Fish", "Prawns", "Boiled Egg", "Plantain"],
+  },
+  {
+    id: "comfort-bowls",
+    icon: "comfort",
+    title: "Comfort Bowls",
+    items: [
+      "Yam Porridge (Asaro)",
+      "Beans Porridge",
+      "Porridge Plantain",
+      "Ofada Sauce Bowl",
+      "Ewa Agoyin",
+      "Spaghetti Stir Fry",
+      "Noodles Special",
+    ],
+  },
+  {
+    id: "healthy-bowls",
+    icon: "healthy",
+    title: "Healthy Bowls",
+    items: ["Grilled Chicken Salad Bowl", "Quinoa & Vegetable Bowl", "Brown Rice Bowl", "Protein Bowl", "Fresh Fruit Bowl"],
+  },
+];
+
+export const subscriptionPlans = [
+  {
+    id: "lite",
+    name: "Lite",
+    price: 25000,
+    tagline: "Perfect for light eaters or simple lifestyles.",
+    tone: "forest",
+  },
+  {
+    id: "standard",
+    name: "Standard",
+    price: 35000,
+    tagline: "Balanced meals for a healthy everyday lifestyle.",
+    tone: "burgundy",
+    featured: true,
+  },
+  {
+    id: "elite",
+    name: "Elite",
+    price: 50000,
+    tagline: "Premium experience for those who expect the best.",
+    tone: "gold",
+  },
+] as const;
+
+export const planFeatures = ["Nutritious meals", "Reliable delivery", "Flexible plan"];
+
+export const trustPoints = [
+  { icon: "leaf", label: "Fresh ingredients" },
+  { icon: "shield", label: "Hygienic preparation" },
+  { icon: "star", label: "Quality you can trust" },
+  { icon: "heart", label: "Made with love" },
+] as const;
+
+export function naira(amount: number) {
+  return `₦${amount.toLocaleString("en-NG")}`;
+}
+
+/** Weekdays monthly subscription menu: a 4-week rotation, Monday to Friday. */
+export const weekdays = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"] as const;
+
+export const monthlyRotation = [
+  {
+    week: 1,
+    theme: "Comfort Nigerian Classic",
+    icon: "stew",
+    meals: [
+      "Jollof Rice, Chicken & Coleslaw",
+      "Agoyin Beans, Plantain & Fish",
+      "Fried Rice, Moimoi & Turkey",
+      "Yam Porridge & Boiled Fish",
+      "Vegetable Soup, Semo & Chilled Zobo",
+    ],
+  },
+  {
+    week: 2,
+    theme: "Family Favourite",
+    icon: "heart",
+    meals: [
+      "Coconut Rice & Grilled Turkey",
+      "White Rice & Banga Stew with Offal",
+      "Jollof Spaghetti & Chicken",
+      "Beans Porridge with Smoked Fish",
+      "Afang Soup, Fufu & Goat Meat",
+    ],
+  },
+  {
+    week: 3,
+    theme: "Regional Specialty",
+    icon: "sunrise",
+    meals: [
+      "Native Jollof Rice with Goat Meat",
+      "White Rice with Vegetable Sauce & Chicken",
+      "Beans & Yam Porridge with Smoked Fish",
+      "White Soup with Offal & Swallow",
+      "Chicken Curry Sauce with Rice & Fried Plantain",
+    ],
+  },
+  {
+    week: 4,
+    theme: "Chef's Special",
+    icon: "crown",
+    meals: [
+      "Coconut Seafood Rice with Grilled Fish",
+      "Pineapple Fried Rice & Peppered Goat Meat",
+      "Creamy Peppered Chicken Sauce with Butter Rice",
+      "Oha Soup with Offal & Swallow",
+      "Suya Spiced Grilled Chicken & Smokey Jollof Rice",
+    ],
+  },
+] as const;

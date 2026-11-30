@@ -22,7 +22,8 @@ npm run lint
 | Phone, WhatsApp, email, socials, location | `lib/site.ts` |
 | All page copy (menu, services, testimonials, …) | `lib/content.ts` |
 | Brand colours and fonts | `app/globals.css`, `app/layout.tsx` |
-| Pages | `app/page.tsx`, `app/our-story`, `app/menu`, `app/services`, `app/contact` |
+| Pages | `app/page.tsx`, `app/our-story`, `app/menu`, `app/meal-plans`, `app/services`, `app/contact` |
+| Plan prices and the 4-week subscription menu | `subscriptionPlans`, `monthlyRotation` in `lib/content.ts` |
 
 ## Before launch (TODO)
 
@@ -30,6 +31,7 @@ npm run lint
 - [x] Address: Plot 23, Block 2A, Golden City Estate, Petedo, Agbara.
 - [x] Socials: Instagram, Facebook, Threads (@urielcuisine). Instagram confirmed; check the Facebook URL opens the right page.
 - [x] Chef photo (`public/images/chef-uriel.jpg`).
+- [ ] Confirm the TikTok URL (`tiktok.com/@urielcuisine`).
 - [ ] Top-down dish photo for the spinning hero plate: set `hero.plate.src` in `lib/content.ts`.
 - [ ] Add photos to `public/images/` and set the `src` on the matching `image` entries in `lib/content.ts`. Until a `src` is set, each slot shows a branded placeholder.
 - [ ] Replace the sample testimonials in `lib/content.ts` with real reviews.

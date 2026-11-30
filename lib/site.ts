@@ -26,7 +26,9 @@ export const site = {
     { network: "instagram", label: "Instagram", handle: "@urielcuisine", url: "https://www.instagram.com/urielcuisine" },
     { network: "facebook", label: "Facebook", handle: "@urielcuisine", url: "https://www.facebook.com/urielcuisine" },
     { network: "threads", label: "Threads", handle: "@urielcuisine", url: "https://www.threads.com/@urielcuisine" },
-  ] as { network: "threads" | "instagram" | "facebook"; label: string; handle: string; url: string }[],
+    // TikTok handle from the menu flyer ("Urielcuisine"); URL not yet confirmed.
+    { network: "tiktok", label: "TikTok", handle: "@urielcuisine", url: "https://www.tiktok.com/@urielcuisine" },
+  ] as { network: "threads" | "instagram" | "facebook" | "tiktok"; label: string; handle: string; url: string }[],
 } as const;
 
 /** Builds a wa.me chat link with an optional prefilled message. */
@@ -38,6 +40,7 @@ export const nav = [
   { href: "/", label: "Home" },
   { href: "/our-story", label: "Our Story" },
   { href: "/menu", label: "Menu" },
+  { href: "/meal-plans", label: "Meal Plans" },
   { href: "/services", label: "Services" },
   { href: "/contact", label: "Contact" },
 ] as const;

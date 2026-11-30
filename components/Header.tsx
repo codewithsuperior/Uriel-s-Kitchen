@@ -7,8 +7,8 @@ import { Menu, X } from "lucide-react";
 import { nav, whatsappLink } from "@/lib/site";
 import { Wordmark } from "./Wordmark";
 
-const left = nav.slice(1, 3);
-const right = nav.slice(3);
+const left = nav.slice(1, 4);
+const right = nav.slice(4);
 
 export function Header() {
   const pathname = usePathname();
@@ -40,7 +40,7 @@ export function Header() {
       }`}
     >
       <div className="mx-auto flex h-20 max-w-6xl items-center justify-between px-4 sm:px-6 lg:grid lg:grid-cols-[1fr_auto_1fr]">
-        <nav aria-label="Primary" className="hidden items-center justify-end gap-10 pr-12 lg:flex">
+        <nav aria-label="Primary" className="hidden items-center justify-end gap-8 pr-10 lg:flex">
           {left.map((l) => (
             <Link key={l.href} href={l.href} className={linkClass(l.href)}>
               {l.label}
@@ -52,7 +52,7 @@ export function Header() {
           <Wordmark />
         </Link>
 
-        <div className="hidden items-center gap-10 pl-12 lg:flex">
+        <div className="hidden items-center gap-8 pl-10 lg:flex">
           {right.map((l) => (
             <Link key={l.href} href={l.href} className={linkClass(l.href)}>
               {l.label}
