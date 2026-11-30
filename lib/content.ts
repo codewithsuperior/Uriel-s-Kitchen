@@ -686,7 +686,10 @@ export type Dish = {
   description: string;
   /** Leave out while the price is being confirmed; the card then says "Message us for price". */
   price?: number;
-  image: { src: string; alt: string };
+  /** Shown after the price, e.g. "per kg". */
+  priceUnit?: string;
+  /** Leave out until a photo is ready; the card then shows a branded placeholder. */
+  image?: { src: string; alt: string };
   /** Optional accompaniment shown as a small inset photo. */
   side?: { label: string; src: string; alt: string; /** Zoom in to crop borders in the photo. */ zoom?: boolean };
 };
@@ -822,6 +825,86 @@ export const dishes: Dish[] = [
       label: "With caramelized plantain",
       src: "/images/dishes/fried-plantain.jpg",
       alt: "Golden caramelized plantain strips on a wooden tray",
+    },
+  },
+  {
+    id: "rich-egusi-soup-bowl",
+    name: "Rich Egusi Soup Bowl with Assorted Protein",
+    description:
+      "A rich, generously portioned egusi soup bowl cooked in palm oil with leafy greens and a variety of proteins.",
+    price: 30000,
+    image: {
+      src: "/images/dishes/egusi-soup-bowl.jpg",
+      alt: "A large bowl of rich egusi soup with leafy greens and assorted protein",
+    },
+  },
+  {
+    id: "suya-spice-grilled-drumsticks",
+    name: "Suya Spice Grilled Drumsticks",
+    description:
+      "Chicken drumsticks coated in nutty Hausa Suya spice and grilled until smoky, golden and tender. Sold by the kilo, perfect for parties and family trays.",
+    price: 20000,
+    priceUnit: "per kg",
+    image: {
+      src: "/images/dishes/suya-drumsticks.jpg",
+      alt: "A tray of suya-spiced grilled chicken drumsticks",
+    },
+  },
+  {
+    id: "fried-drumsticks",
+    name: "Fried Drumsticks",
+    description:
+      "Well-seasoned chicken drumsticks, fried until crisp and golden outside and juicy inside. Sold by the kilo, perfect for parties and family trays.",
+    price: 16000,
+    priceUnit: "per kg",
+    image: {
+      src: "/images/dishes/fried-drumsticks.jpg",
+      alt: "A pot full of crispy golden fried chicken drumsticks",
+    },
+  },
+  {
+    id: "soft-grilled-drumsticks",
+    name: "Soft Grilled Drumsticks",
+    description:
+      "Tender, juicy chicken drumsticks, herb-seasoned and gently grilled to a golden glaze. Sold by the kilo, perfect for parties and family trays.",
+    price: 18000,
+    priceUnit: "per kg",
+    image: {
+      src: "/images/dishes/soft-grilled-drumsticks.jpg",
+      alt: "Herb-seasoned soft grilled chicken drumsticks on a plate",
+    },
+  },
+  {
+    id: "peppered-old-layer-chicken",
+    name: "Fried & Pepper-Dipped Old Layer Chicken",
+    description:
+      "A full old layer chicken, fried and dipped in a rich, spicy pepper sauce with sliced onions. Firm, flavourful and made for sharing.",
+    price: 25000,
+    priceUnit: "per chicken",
+    image: {
+      src: "/images/dishes/peppered-old-layer-chicken.jpg",
+      alt: "Fried old layer chicken pieces coated in red pepper sauce and onions",
+    },
+  },
+  {
+    id: "pepper-glazed-chicken-wings",
+    name: "Fried & Pepper Glazed Chicken Wings",
+    description:
+      "Crispy fried chicken wings tossed in a sticky, spicy pepper glaze. Sold by the kilo, perfect for parties and family trays.",
+    price: 20000,
+    priceUnit: "per kg",
+    // image: add Chef Uriel's own photo here; a placeholder shows until then
+  },
+  {
+    id: "peppered-turkey-arm",
+    name: "Fried Turkey Arm Dipped in Pepper Sauce",
+    description:
+      "Fried turkey arms dipped in a rich, spicy pepper sauce, packed generously in a 2-litre container. Made for sharing.",
+    price: 25000,
+    priceUnit: "per 2 litres",
+    image: {
+      src: "/images/dishes/peppered-turkey-arm.jpg",
+      alt: "Fried turkey arms coated in spicy red pepper sauce",
     },
   },
 ];
