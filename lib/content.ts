@@ -741,7 +741,7 @@ export const dishes: Dish[] = [
     side: {
       label: "Served with smooth fufu",
       src: "/images/dishes/fufu.jpg",
-      alt: "Smooth, stretchy fufu being turned in a pan",
+      alt: "Wrapped balls of smooth fufu on a wooden plate",
     },
   },
   {
@@ -756,8 +756,9 @@ export const dishes: Dish[] = [
     },
     side: {
       label: "Served with velvet poundo",
-      src: "/images/dishes/velvet-poundo.jpg",
-      alt: "Wrapped balls of smooth pounded yam on a wooden plate",
+      src: "/images/dishes/pounded-yam.jpg",
+      alt: "Smooth folded pounded yam on a black plate",
+      zoom: true,
     },
   },
 ];
