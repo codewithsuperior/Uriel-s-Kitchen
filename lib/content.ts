@@ -645,3 +645,68 @@ export const treats: FoodBowl[] = [
     items: ["Barbecue Chicken", "Grilled Fish", "Suya-Spiced Grills", "Barbecue Platters"],
   },
 ];
+
+/* ---------- Signature dishes (individually priced) ---------- */
+
+export type Dish = {
+  id: string;
+  name: string;
+  description: string;
+  price: number;
+  image: { src: string; alt: string };
+  /** Optional accompaniment shown as a small inset photo. */
+  side?: { label: string; src: string; alt: string; /** Zoom in to crop borders in the photo. */ zoom?: boolean };
+};
+
+/** Add new priced dishes here; each gets its own card and WhatsApp order button on the Menu page. */
+export const dishes: Dish[] = [
+  {
+    id: "delta-banga-stew",
+    name: "Delta Banga Stew & Steamed Rice",
+    description:
+      "Rich stew made from fresh palm fruit concentrate, infused with traditional Delta spices and aromatic Beletientien leaves, loaded with tender cuts of slow-cooked goat meat, stock fish and dry fish.",
+    price: 25000,
+    image: {
+      src: "/images/dishes/delta-banga-stew.jpg",
+      alt: "Delta Banga Stew with goat meat in a black serving bowl",
+    },
+    side: {
+      label: "Served with steamed rice",
+      src: "/images/dishes/steamed-rice.jpg",
+      alt: "A dome of fluffy steamed white rice garnished with spring onions",
+    },
+  },
+  {
+    id: "porridge-yam-hotpot",
+    name: "Porridge Yam Hotpot with Whole Grilled Croaker Fillet",
+    description:
+      "Rich, herb-infused white yam porridge slow-cooked with shredded smoked catfish, topped with a perfectly seasoned grilled Croaker fish fillet.",
+    price: 15000,
+    image: {
+      src: "/images/dishes/porridge-yam-hotpot.jpg",
+      alt: "Herb-infused yam porridge in a white bowl",
+    },
+    side: {
+      label: "Topped with grilled Croaker fillet",
+      src: "/images/dishes/grilled-croaker.jpg",
+      alt: "Spiced whole grilled Croaker fish on a grill tray",
+    },
+  },
+  {
+    id: "supreme-oha-executive-blend",
+    name: "The Supreme Oha Executive Blend & Soft Poundo",
+    description:
+      "Velvety Oha soup thickened with cocoyam, heavily loaded with offal, giant snails, and dried stockfish. Served with smooth pounded yam.",
+    price: 20000,
+    image: {
+      src: "/images/dishes/oha-executive-blend.jpg",
+      alt: "Oha soup with offal and oha leaves in a white oval dish",
+    },
+    side: {
+      label: "Served with smooth pounded yam",
+      src: "/images/dishes/pounded-yam.jpg",
+      alt: "Smooth folded pounded yam on a black plate",
+      zoom: true,
+    },
+  },
+];
