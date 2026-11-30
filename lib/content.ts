@@ -791,7 +791,7 @@ export const dishes: Dish[] = [
     name: "Suya Spiced Grilled Turkey & Smokey Jollof Rice",
     description:
       "Firewood-infused smoky Jollof rice served with a generous turkey quarter coated in premium, nutty Hausa Suya spice.",
-    // price: to be confirmed
+    price: 15000,
     image: {
       src: "/images/dishes/suya-turkey-jollof.jpg",
       alt: "A tray of smoky jollof rice above a tray of suya-spiced grilled turkey",
