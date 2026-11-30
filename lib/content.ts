@@ -553,7 +553,7 @@ export const monthlyRotation = [
       "Pineapple Fried Rice & Peppered Goat Meat",
       "Creamy Peppered Chicken Sauce with Butter Rice",
       "Oha Soup with Offal & Swallow",
-      "Suya Spiced Grilled Chicken & Smokey Jollof Rice",
+      "Suya Spiced Grilled Turkey & Smokey Jollof Rice",
     ],
   },
 ] as const;
@@ -575,6 +575,10 @@ export const rotationPhotos: Partial<Record<string, { src: string; alt: string }
     alt: "Pineapple fried rice served in a pineapple",
   },
   "Oha Soup with Offal & Swallow": { src: "/images/dishes/oha-executive-blend.jpg", alt: "Oha soup with offal" },
+  "Suya Spiced Grilled Turkey & Smokey Jollof Rice": {
+    src: "/images/dishes/suya-turkey-jollof.jpg",
+    alt: "Smoky jollof rice beside suya-spiced grilled meat",
+  },
 };
 
 /* ---------- Chef Uriel's training & certifications ---------- */
@@ -679,7 +683,8 @@ export type Dish = {
   id: string;
   name: string;
   description: string;
-  price: number;
+  /** Leave out while the price is being confirmed; the card then says "Message us for price". */
+  price?: number;
   image: { src: string; alt: string };
   /** Optional accompaniment shown as a small inset photo. */
   side?: { label: string; src: string; alt: string; /** Zoom in to crop borders in the photo. */ zoom?: boolean };
@@ -778,6 +783,17 @@ export const dishes: Dish[] = [
       src: "/images/dishes/pounded-yam.jpg",
       alt: "Smooth folded pounded yam on a black plate",
       zoom: true,
+    },
+  },
+  {
+    id: "suya-turkey-smokey-jollof",
+    name: "Suya Spiced Grilled Turkey & Smokey Jollof Rice",
+    description:
+      "Firewood-infused smoky Jollof rice served with a generous turkey quarter coated in premium, nutty Hausa Suya spice.",
+    // price: to be confirmed
+    image: {
+      src: "/images/dishes/suya-turkey-jollof.jpg",
+      alt: "A tray of smoky jollof rice above a tray of suya-spiced grilled turkey",
     },
   },
 ];
