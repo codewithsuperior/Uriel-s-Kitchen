@@ -796,4 +796,15 @@ export const dishes: Dish[] = [
       alt: "A tray of smoky jollof rice above a tray of suya-spiced grilled turkey",
     },
   },
+  {
+    id: "ofada-rice-stew",
+    name: "Ofada Rice & Assorted Ofada Stew",
+    description:
+      "Bleached-palm-oil tomato and pepper stew packed with diced offal (shaki, kpanmo) and boiled eggs, diced plantains, served with local Ofada rice wrapped in traditional leaves.",
+    price: 15000,
+    image: {
+      src: "/images/dishes/ofada-rice-stew.jpg",
+      alt: "Ofada rice on a leaf with offal stew, boiled egg and fried plantain",
+    },
+  },
 ];
