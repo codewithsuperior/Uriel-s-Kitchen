@@ -223,7 +223,7 @@ export const whyChoose = [
 /* ---------- Brand foundation ---------- */
 
 export const brandLine = "Serving Health. Sharing Love. Inspiring Hope.";
-export const brandSignoff = ["Nourishing Lives.", "Inspiring Hope.", "Sharing Love."];
+export const brandSignoff = ["Serving Health,", "Sharing Love &", "Inspiring Hope."];
 export const brandBadge = ["Made with love", "Served with purpose"];
 
 export const vision =
