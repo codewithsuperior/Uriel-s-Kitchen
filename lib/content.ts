@@ -838,6 +838,12 @@ export const dishes: Dish[] = [
       alt: "A large bowl of rich egusi soup with leafy greens and assorted protein",
     },
   },
+];
+
+/* ---------- Grills & party packs (priced by weight or pack) ---------- */
+
+/** Grilled and fried proteins, sold by the kilo or pack. Shown in their own section on the Menu page. */
+export const grills: Dish[] = [
   {
     id: "suya-spice-grilled-drumsticks",
     name: "Suya Spice Grilled Drumsticks",

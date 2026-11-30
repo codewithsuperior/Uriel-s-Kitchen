@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { Button, PageHero, SectionHeading } from "@/components/ui";
 import { Icon } from "@/components/Icon";
 import { OrderCTA } from "@/components/OrderCTA";
-import { dishes, foodBowls, naira, sides, subscriptionPlans, treats, type FoodBowl } from "@/lib/content";
+import { dishes, foodBowls, grills, naira, sides, subscriptionPlans, treats, type FoodBowl } from "@/lib/content";
 import { DishCard } from "@/components/DishCard";
-import { SideCard } from "@/components/SideCard";
+import { CompactCard } from "@/components/CompactCard";
 import { site, whatsappLink } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -84,6 +84,16 @@ export default function MenuPage() {
               </a>
             </li>
           )}
+          {grills.length > 0 && (
+            <li className="shrink-0">
+              <a
+                href="#grills-party-packs"
+                className="inline-flex items-center gap-2 rounded-full border border-gold-500 px-4 py-2 text-xs font-semibold uppercase tracking-[0.15em] text-burgundy-900 hover:bg-cream-100"
+              >
+                <Icon name="star" className="h-4 w-4 text-gold-600" /> Grills & Party Packs
+              </a>
+            </li>
+          )}
           {sides.length > 0 && (
             <li className="shrink-0">
               <a
@@ -120,15 +130,30 @@ export default function MenuPage() {
         </section>
       )}
 
+      {grills.length > 0 && (
+        <section id="grills-party-packs" className="scroll-mt-32 px-4 py-14 sm:py-20">
+          <SectionHeading eyebrow="Sold by the kilo or pack" title="Grills & Party Packs">
+            Grilled and fried chicken and turkey, perfect for parties, family trays and gatherings.
+          </SectionHeading>
+          <div className="mx-auto mt-10 flex max-w-5xl flex-wrap justify-center gap-6 sm:mt-12">
+            {grills.map((g) => (
+              <div key={g.id} className="flex w-full sm:w-[calc(50%-0.75rem)] md:w-[calc(33.333%-1rem)]">
+                <CompactCard item={g} label="Grills & party packs" />
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
       {sides.length > 0 && (
-        <section id="signature-sides" className="scroll-mt-32 px-4 py-14 sm:py-20">
+        <section id="signature-sides" className="scroll-mt-32 bg-cream-100 px-4 py-14 sm:py-20">
           <SectionHeading eyebrow="Perfect pairings" title="Signature Sides">
             Freshly made sides to complete your meal, or to enjoy on their own.
           </SectionHeading>
           <div className="mx-auto mt-10 flex max-w-5xl flex-wrap justify-center gap-6 sm:mt-12">
             {sides.map((s) => (
               <div key={s.id} className="flex w-full sm:w-[calc(50%-0.75rem)] md:w-[calc(33.333%-1rem)]">
-                <SideCard side={s} />
+                <CompactCard item={s} label="Signature side" />
               </div>
             ))}
           </div>
