@@ -11,7 +11,10 @@ export const hero = {
     "Authentic Nigerian favourites and continental delights, crafted with love.",
   image: { src: undefined, alt: "A beautifully arranged Nigerian meal on a luxury dining table" } as ImageRef,
   /** Top-down dish photo for the spinning plate. Without `src`, a decorative charger plate shows. */
-  plate: { src: "/images/dishes/plate-top-down.jpg", alt: "Pineapple fried rice with prawns served in a pineapple" } as ImageRef,
+  plate: {
+    src: "/images/dishes/curry-chicken-basmati.jpg",
+    alt: "Golden chicken curry with carrots and bell peppers beside Basmati rice",
+  } as ImageRef,
 };
 
 export const chef = {
@@ -709,6 +712,50 @@ export const dishes: Dish[] = [
     },
     side: {
       label: "Served with smooth pounded yam",
+      src: "/images/dishes/pounded-yam.jpg",
+      alt: "Smooth folded pounded yam on a black plate",
+      zoom: true,
+    },
+  },
+  {
+    id: "gourmet-curry-basmati",
+    name: "Gourmet Curry Sauce Blend with Aromatic Basmati Rice",
+    description:
+      "A velvety golden curry sauce loaded with tender, juicy pan-seared chicken breast slices, carrots, and bell peppers over a bed of steaming-hot Basmati rice.",
+    price: 10000,
+    image: {
+      src: "/images/dishes/curry-chicken-basmati.jpg",
+      alt: "Golden chicken curry with carrots and bell peppers beside scoops of Basmati rice in a dark bowl",
+    },
+  },
+  {
+    id: "royal-bitterleaf-soup",
+    name: "Royal Bitterleaf Soup & Traditional Fufu",
+    description:
+      "Deeply traditional, perfectly washed rich Bitterleaf soup (Ofe Onugbu) cooked with stockfish, smoked fish, and tender beef. Served with smooth fufu.",
+    price: 15000,
+    image: {
+      src: "/images/dishes/bitterleaf-soup.jpg",
+      alt: "Rich Ofe Onugbu bitterleaf soup with stockfish, smoked fish and beef in a bowl",
+    },
+    side: {
+      label: "Served with smooth fufu",
+      src: "/images/dishes/fufu.jpg",
+      alt: "Wrapped balls of smooth fufu on a wooden plate",
+    },
+  },
+  {
+    id: "assorted-offal-ofe-nsala",
+    name: "Assorted Offal Ofe Nsala & Velvet Poundo",
+    description:
+      "An intensely aromatic, clear white soup made with offal, premium local herbs, and fresh spices. Served with a smooth, fluffy pounded yam.",
+    price: 25000,
+    image: {
+      src: "/images/dishes/ofe-nsala.jpg",
+      alt: "Ofe Nsala white soup loaded with assorted offal and fresh herbs in a bowl",
+    },
+    side: {
+      label: "Served with velvet poundo",
       src: "/images/dishes/pounded-yam.jpg",
       alt: "Smooth folded pounded yam on a black plate",
       zoom: true,
