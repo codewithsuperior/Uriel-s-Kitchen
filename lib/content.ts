@@ -849,7 +849,7 @@ export const sides: Side[] = [
     id: "suya-spice-chicken-salad",
     name: "Suya Spice Chicken Salad",
     description: "A variety of vegetables, mixed with suya-spiced chicken and our mixed cream to taste.",
-    // price: to be confirmed
+    price: 10000,
     image: {
       src: "/images/dishes/suya-chicken-salad.jpg",
       alt: "Creamy chicken salad with lettuce, sweetcorn, peas and carrots on a teal plate",
