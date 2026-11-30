@@ -26,7 +26,8 @@ npm run lint
 
 ## Before launch (TODO)
 
-- [ ] Fill in the real contact details in `lib/site.ts` (search for `TODO(client)`).
+- [x] Contact details (phone, WhatsApp, catalogue, email, Threads) in `lib/site.ts`.
+- [ ] Confirm the location in `lib/site.ts`, and add Instagram/Facebook to `site.socials` if wanted.
 - [ ] Add photos to `public/images/` and set the `src` on the matching `image` entries in `lib/content.ts`. Until a `src` is set, each slot shows a branded placeholder.
 - [ ] Replace the sample testimonials in `lib/content.ts` with real reviews.
 - [ ] Add the logo file (a text wordmark is used for now in `components/Wordmark.tsx`).

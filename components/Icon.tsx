@@ -17,6 +17,25 @@ export function Icon({ name, ...props }: { name: IconName } & LucideProps) {
 }
 
 /* Brand marks are not in lucide; simple inline versions. */
+export function ThreadsIcon(props: React.SVGProps<SVGSVGElement>) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.7} strokeLinecap="round" aria-hidden {...props}>
+      <path d="M16.5 11.2c-.6-2.4-2.3-3.6-4.6-3.6-2.8 0-4.6 2-4.6 4.6 0 2.7 1.9 4.7 4.7 4.7 2.3 0 3.6-1.3 3.6-2.9 0-1.7-1.4-2.6-3.2-2.6-1.6 0-2.7.8-2.7 2 0 1.1.9 1.8 2.1 1.8 2.2 0 3.3-2 3.3-4.9" />
+      <path d="M19.5 7.5C18 4.6 15.4 3 12 3 6.8 3 3.5 6.8 3.5 12S6.8 21 12 21c3.6 0 6.3-1.8 7.6-4.8" />
+    </svg>
+  );
+}
+
+const socialIcons = { threads: ThreadsIcon, instagram: InstagramIcon, facebook: FacebookIcon };
+
+export function SocialIcon({
+  network,
+  ...props
+}: { network: keyof typeof socialIcons } & React.SVGProps<SVGSVGElement>) {
+  const C = socialIcons[network];
+  return <C {...props} />;
+}
+
 export function InstagramIcon(props: React.SVGProps<SVGSVGElement>) {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.6} aria-hidden {...props}>

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { Mail, MapPin, Phone } from "lucide-react";
-import { FacebookIcon, InstagramIcon, WhatsAppIcon } from "@/components/Icon";
+import { BookOpen, Mail, MapPin, Phone } from "lucide-react";
+import { SocialIcon, WhatsAppIcon } from "@/components/Icon";
 import { Button, PageHero } from "@/components/ui";
 import { site, whatsappLink } from "@/lib/site";
 
@@ -14,9 +14,14 @@ export default function ContactPage() {
   const channels = [
     { icon: <Phone className="h-6 w-6" aria-hidden />, label: "Phone", value: contact.phoneDisplay, href: `tel:${contact.phone}` },
     { icon: <WhatsAppIcon className="h-6 w-6" />, label: "WhatsApp", value: "Chat with us", href: whatsappLink() },
+    { icon: <BookOpen className="h-6 w-6" aria-hidden />, label: "WhatsApp Catalogue", value: "Browse our dishes", href: contact.whatsappCatalog },
     { icon: <Mail className="h-6 w-6" aria-hidden />, label: "Email", value: contact.email, href: `mailto:${contact.email}` },
-    { icon: <InstagramIcon className="h-6 w-6" />, label: "Instagram", value: contact.instagramHandle, href: contact.instagram },
-    { icon: <FacebookIcon className="h-6 w-6" />, label: "Facebook", value: contact.facebookName, href: contact.facebook },
+    ...site.socials.map((s) => ({
+      icon: <SocialIcon network={s.network} className="h-6 w-6" />,
+      label: s.label,
+      value: s.handle,
+      href: s.url as string | undefined,
+    })),
     { icon: <MapPin className="h-6 w-6" aria-hidden />, label: "Location", value: site.location, href: undefined },
   ];
 

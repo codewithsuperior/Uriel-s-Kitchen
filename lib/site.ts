@@ -1,6 +1,5 @@
 /**
  * Single source of truth for brand details and contact links.
- * TODO(client): replace every placeholder marked below with real details.
  */
 export const site = {
   name: "Uriel Cuisine",
@@ -13,22 +12,19 @@ export const site = {
     fullName: "Chef Akoje Mary Ukamaka Uriel",
   },
   contact: {
-    // TODO(client): real phone number in international format, e.g. "+2348000000000"
-    phone: "+2340000000000",
-    phoneDisplay: "[Your Number]",
-    // TODO(client): WhatsApp number in international format without "+" or spaces
-    whatsappNumber: "2340000000000",
-    // TODO(client): real email address
-    email: "hello@urielcuisine.com",
-    // TODO(client): real social profile URLs and handles
-    instagram: "https://instagram.com/",
-    instagramHandle: "@urielcuisine",
-    facebook: "https://facebook.com/",
-    facebookName: "Uriel Cuisine",
+    phone: "+2348131281757",
+    phoneDisplay: "+234 813 128 1757",
+    whatsappNumber: "2348131281757",
+    whatsappCatalog: "https://wa.me/c/2348131281757",
+    email: "havenintl@outlook.com",
   },
+  /** Only networks listed here are shown. Add Instagram/Facebook when available. */
+  socials: [
+    { network: "threads", label: "Threads", handle: "@urielcuisine", url: "https://www.threads.com/@urielcuisine" },
+  ] as { network: "threads" | "instagram" | "facebook"; label: string; handle: string; url: string }[],
 } as const;
 
-/** Builds a wa.me link with an optional prefilled message. */
+/** Builds a wa.me chat link with an optional prefilled message. */
 export function whatsappLink(message = "Hello Uriel Cuisine! I'd like to place an order.") {
   return `https://wa.me/${site.contact.whatsappNumber}?text=${encodeURIComponent(message)}`;
 }

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Button, ImageSlot, PageHero, SectionHeading } from "@/components/ui";
 import { OrderCTA } from "@/components/OrderCTA";
 import { featuredMenu, signatureMeals } from "@/lib/content";
-import { whatsappLink } from "@/lib/site";
+import { site, whatsappLink } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Our Menu",
@@ -31,6 +31,11 @@ export default function MenuPage() {
             <p className="mt-2 text-sm text-cream-200/85">Custom menu options are available for events and special requests.</p>
           </li>
         </ul>
+        <div className="mt-10 text-center">
+          <Button href={site.contact.whatsappCatalog} variant="burgundy">
+            Browse Our WhatsApp Catalogue
+          </Button>
+        </div>
       </section>
 
       {featuredMenu.map((cat, i) => (

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Mail, Phone } from "lucide-react";
 import { nav, site, whatsappLink } from "@/lib/site";
-import { FacebookIcon, InstagramIcon, WhatsAppIcon } from "./Icon";
+import { SocialIcon, WhatsAppIcon } from "./Icon";
 import { Wordmark } from "./Wordmark";
 
 export function Footer() {
@@ -53,24 +53,18 @@ export function Footer() {
             </li>
           </ul>
           <div className="mt-5 flex justify-center gap-3 md:justify-start">
-            <a
-              href={contact.instagram}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Instagram"
-              className="rounded-full border border-gold-600/50 p-2 text-gold-400 hover:bg-gold-500 hover:text-burgundy-950"
-            >
-              <InstagramIcon className="h-4 w-4" />
-            </a>
-            <a
-              href={contact.facebook}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Facebook"
-              className="rounded-full border border-gold-600/50 p-2 text-gold-400 hover:bg-gold-500 hover:text-burgundy-950"
-            >
-              <FacebookIcon className="h-4 w-4" />
-            </a>
+            {site.socials.map((s) => (
+              <a
+                key={s.network}
+                href={s.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${s.label} ${s.handle}`}
+                className="rounded-full border border-gold-600/50 p-2 text-gold-400 hover:bg-gold-500 hover:text-burgundy-950"
+              >
+                <SocialIcon network={s.network} className="h-4 w-4" />
+              </a>
+            ))}
           </div>
         </div>
       </div>
