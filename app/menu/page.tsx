@@ -2,18 +2,68 @@ import type { Metadata } from "next";
 import { Button, PageHero, SectionHeading } from "@/components/ui";
 import { Icon } from "@/components/Icon";
 import { OrderCTA } from "@/components/OrderCTA";
-import { foodBowls, naira, subscriptionPlans } from "@/lib/content";
+import { foodBowls, naira, subscriptionPlans, treats, type FoodBowl } from "@/lib/content";
 import { site, whatsappLink } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Our Menu",
   description:
-    "Signature food bowls: Nigerian soups and swallows, stews, jollof and rice bowls, comfort bowls and healthy bowls.",
+    "Signature food bowls: Nigerian soups and swallows, stews, jollof and rice bowls, comfort and healthy bowls, plus cakes, small chops, desserts, drinks and grills.",
 };
 
 const from = Math.min(...subscriptionPlans.map((p) => p.price));
 
+function MenuGroup({ group, alt, note }: { group: FoodBowl; alt: boolean; note: string }) {
+  return (
+    <section
+      id={group.id}
+      className={`scroll-mt-40 overflow-hidden border shadow-sm ${alt ? "border-gold-500/30 bg-cream-100" : "border-cream-200 bg-white"}`}
+    >
+      <div className="grid md:grid-cols-[15rem_1fr]">
+        <header className="bg-motif flex items-center gap-4 bg-burgundy-900 p-8 md:flex-col md:justify-center md:text-center">
+          <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border-2 border-gold-500 text-gold-400">
+            <Icon name={group.icon} className="h-7 w-7" />
+          </span>
+          <h3 className="font-display text-3xl font-semibold text-gold-400">{group.title}</h3>
+        </header>
+        <div className="p-8">
+          <ul className="grid gap-x-6 gap-y-2 sm:grid-cols-2">
+            {group.items.map((item) => (
+              <li key={item} className="flex items-baseline gap-3 font-display text-xl text-ink">
+                <span className="h-1.5 w-1.5 shrink-0 translate-y-[-0.2em] rotate-45 bg-gold-500" aria-hidden />
+                {item}
+              </li>
+            ))}
+          </ul>
+          {group.extras && (
+            <div className="mt-6 border-t border-gold-500/30 pt-5">
+              <p className="text-xs font-semibold uppercase tracking-[0.3em] text-forest-700">{group.extraLabel}</p>
+              <ul className="mt-3 flex flex-wrap gap-2">
+                {group.extras.map((x) => (
+                  <li key={x} className="rounded-full bg-forest-900 px-3 py-1 text-sm text-cream-100">
+                    {x}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+          <div className="mt-7 flex flex-wrap items-center gap-4">
+            <Button
+              href={whatsappLink(`Hello Uriel Cuisine! I'd like to order from your ${group.title} menu.`)}
+              variant="burgundy"
+            >
+              Order {group.title}
+            </Button>
+            <span className="text-sm text-ink/60">{note}</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export default function MenuPage() {
+  const all = [...foodBowls, ...treats];
   return (
     <>
       <PageHero eyebrow="Our menu" title="Signature Food Bowls">
@@ -22,7 +72,7 @@ export default function MenuPage() {
 
       <nav aria-label="Menu sections" className="sticky top-20 z-30 border-b border-cream-200 bg-cream-50/95 backdrop-blur">
         <ul className="mx-auto flex max-w-6xl gap-2 overflow-x-auto px-4 py-3">
-          {foodBowls.map((b) => (
+          {all.map((b) => (
             <li key={b.id} className="shrink-0">
               <a
                 href={`#${b.id}`}
@@ -36,58 +86,26 @@ export default function MenuPage() {
       </nav>
 
       <div className="px-4 py-20">
+        <h2 className="sr-only">Signature food bowls</h2>
         <div className="mx-auto max-w-5xl space-y-10">
           {foodBowls.map((bowl, i) => (
-            <section
-              key={bowl.id}
-              id={bowl.id}
-              className={`scroll-mt-40 overflow-hidden border shadow-sm ${
-                i % 2 === 0 ? "border-cream-200 bg-white" : "border-gold-500/30 bg-cream-100"
-              }`}
-            >
-              <div className="grid md:grid-cols-[15rem_1fr]">
-                <header className="bg-motif flex items-center gap-4 bg-burgundy-900 p-8 md:flex-col md:justify-center md:text-center">
-                  <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border-2 border-gold-500 text-gold-400">
-                    <Icon name={bowl.icon} className="h-7 w-7" />
-                  </span>
-                  <h2 className="font-display text-3xl font-semibold text-gold-400">{bowl.title}</h2>
-                </header>
-                <div className="p-8">
-                  <ul className="grid gap-x-6 gap-y-2 sm:grid-cols-2">
-                    {bowl.items.map((item) => (
-                      <li key={item} className="flex items-baseline gap-3 font-display text-xl text-ink">
-                        <span className="h-1.5 w-1.5 shrink-0 translate-y-[-0.2em] rotate-45 bg-gold-500" aria-hidden />
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                  {bowl.extras && (
-                    <div className="mt-6 border-t border-gold-500/30 pt-5">
-                      <p className="text-xs font-semibold uppercase tracking-[0.3em] text-forest-700">{bowl.extraLabel}</p>
-                      <ul className="mt-3 flex flex-wrap gap-2">
-                        {bowl.extras.map((x) => (
-                          <li key={x} className="rounded-full bg-forest-900 px-3 py-1 text-sm text-cream-100">
-                            {x}
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  )}
-                  <div className="mt-7 flex flex-wrap items-center gap-4">
-                    <Button
-                      href={whatsappLink(`Hello Uriel Cuisine! I'd like to order from your ${bowl.title} menu.`)}
-                      variant="burgundy"
-                    >
-                      Order {bowl.title}
-                    </Button>
-                    <span className="text-sm text-ink/60">Message us for today&apos;s prices and availability.</span>
-                  </div>
-                </div>
-              </div>
-            </section>
+            <MenuGroup key={bowl.id} group={bowl} alt={i % 2 === 1} note="Message us for today's prices and availability." />
           ))}
         </div>
       </div>
+
+      {/* Desserts, drinks & small chops */}
+      <section id="desserts-drinks-small-chops" className="scroll-mt-32 bg-cream-100 px-4 py-24">
+        <SectionHeading eyebrow="Sweet treats & refreshments" title="Desserts, Drinks & Small Chops">
+          Cakes, pastries, small chops, desserts, drinks and grills, made with the same care as every meal. Available to
+          order and for events.
+        </SectionHeading>
+        <div className="mx-auto mt-14 max-w-5xl space-y-10">
+          {treats.map((t, i) => (
+            <MenuGroup key={t.id} group={t} alt={i % 2 === 0} note="Available on request. Message us for prices." />
+          ))}
+        </div>
+      </section>
 
       {/* Subscription teaser */}
       <section className="bg-motif bg-forest-900 px-4 py-20 text-center">

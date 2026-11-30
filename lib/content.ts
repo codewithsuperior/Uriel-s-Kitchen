@@ -136,6 +136,14 @@ export const services = [
     cta: "Book Private Dining",
     message: "Hello Uriel Cuisine! I'd like to book a private dining experience.",
   },
+  {
+    id: "desserts-drinks",
+    title: "Cakes, Small Chops, Desserts & Drinks",
+    text: "Professionally trained in baking, pastries, desserts and drinks, we bring the finishing touches to your celebrations and events.",
+    list: ["Celebration cakes & cupcakes", "Small chops platters", "Parfaits, yoghurts & ice cream", "Zobo, Chapman, smoothies & mocktails", "Barbecue & grills"],
+    cta: "Order Treats & Drinks",
+    message: "Hello Uriel Cuisine! I'd like to order cakes, small chops, desserts or drinks.",
+  },
 ];
 
 export const packaging: { label: string; image: ImageRef }[] = [
@@ -249,7 +257,7 @@ export const manifesto = {
 
 export type FoodBowl = {
   id: string;
-  icon: "soup" | "stew" | "rice" | "comfort" | "healthy";
+  icon: "soup" | "stew" | "rice" | "comfort" | "healthy" | "cake" | "iceCream" | "drink" | "grill";
   title: string;
   items: string[];
   extraLabel?: string;
@@ -461,3 +469,44 @@ export const certifications = [
     icon: "comfort",
   },
 ] as const;
+
+/* ---------- Desserts, drinks & small chops (from Chef Uriel's training) ---------- */
+
+export const treats: FoodBowl[] = [
+  {
+    id: "cakes-small-chops",
+    icon: "cake",
+    title: "Cakes, Pastries & Small Chops",
+    items: ["Celebration Cakes", "Cupcakes", "Pastries", "Small Chops Platters"],
+    extraLabel: "Perfect for",
+    extras: ["Birthdays", "Weddings", "Corporate events", "Gifting"],
+  },
+  {
+    id: "desserts",
+    icon: "iceCream",
+    title: "Desserts",
+    items: ["Fruit Parfaits", "Yoghurts", "Ice Cream", "Fresh Fruit Bowls"],
+  },
+  {
+    id: "drinks",
+    icon: "drink",
+    title: "Drinks",
+    items: [
+      "Homemade Zobo",
+      "Smoothies",
+      "Fresh Fruit Juice",
+      "Milkshakes",
+      "Chapman",
+      "Mocktails",
+      "Cocktails",
+    ],
+    extraLabel: "Great for",
+    extras: ["Events & parties", "Meal add-ons", "Private dining"],
+  },
+  {
+    id: "grills",
+    icon: "grill",
+    title: "Barbecue & Grills",
+    items: ["Barbecue Chicken", "Grilled Fish", "Suya-Spiced Grills", "Barbecue Platters"],
+  },
+];

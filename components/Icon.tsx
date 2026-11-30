@@ -1,4 +1,8 @@
 import {
+  Cake,
+  CupSoda,
+  Drumstick,
+  IceCreamCone,
   Bike,
   CalendarCheck,
   CookingPot,
@@ -27,6 +31,10 @@ import {
 } from "lucide-react";
 
 const icons = {
+  cake: Cake,
+  iceCream: IceCreamCone,
+  drink: CupSoda,
+  grill: Drumstick,
   soup: Soup,
   stew: CookingPot,
   rice: Wheat,
