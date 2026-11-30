@@ -744,4 +744,20 @@ export const dishes: Dish[] = [
       alt: "Smooth, stretchy fufu being turned in a pan",
     },
   },
+  {
+    id: "assorted-offal-ofe-nsala",
+    name: "Assorted Offal Ofe Nsala & Velvet Poundo",
+    description:
+      "An intensely aromatic, clear white soup made with offal, premium local herbs, and fresh spices. Served with a smooth, fluffy pounded yam.",
+    price: 25000,
+    image: {
+      src: "/images/dishes/ofe-nsala.jpg",
+      alt: "Ofe Nsala white soup loaded with assorted offal and fresh herbs in a bowl",
+    },
+    side: {
+      label: "Served with velvet poundo",
+      src: "/images/dishes/velvet-poundo.jpg",
+      alt: "Wrapped balls of smooth pounded yam on a wooden plate",
+    },
+  },
 ];
