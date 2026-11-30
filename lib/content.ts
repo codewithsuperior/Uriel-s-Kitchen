@@ -845,4 +845,14 @@ export const sides: Side[] = [
     price: 5000,
     image: { src: "/images/dishes/coleslaw.jpg", alt: "Creamy coleslaw with shredded cabbage and carrots in a glass bowl" },
   },
+  {
+    id: "suya-spice-chicken-salad",
+    name: "Suya Spice Chicken Salad",
+    description: "A variety of vegetables, mixed with suya-spiced chicken and our mixed cream to taste.",
+    // price: to be confirmed
+    image: {
+      src: "/images/dishes/suya-chicken-salad.jpg",
+      alt: "Creamy chicken salad with lettuce, sweetcorn, peas and carrots on a teal plate",
+    },
+  },
 ];
