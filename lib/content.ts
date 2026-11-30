@@ -50,10 +50,10 @@ export const featuredMenu: MenuCategory[] = [
     title: "Taste of Nigeria",
     blurb: "Cherished Igbo delicacies and Nigerian classics, made the way home tastes.",
     items: [
-      { name: "Igbo Soups", image: { alt: "Traditional Igbo soup" } },
-      { name: "Traditional Dishes", image: { alt: "Traditional Nigerian dish" } },
-      { name: "Rice Dishes", image: { alt: "Nigerian rice dish" } },
-      { name: "Swallows", image: { alt: "Swallow served with soup" } },
+      { name: "Igbo Soups", image: { src: "/images/dishes/oha-executive-blend.jpg", alt: "Oha soup loaded with offal" } },
+      { name: "Traditional Dishes", image: { src: "/images/dishes/delta-banga-stew.jpg", alt: "Delta Banga Stew with goat meat" } },
+      { name: "Rice Dishes", image: { src: "/images/dishes/steamed-rice.jpg", alt: "Fluffy steamed white rice" } },
+      { name: "Swallows", image: { src: "/images/dishes/pounded-yam-cropped.jpg", alt: "Smooth pounded yam" } },
     ],
   },
   {
@@ -62,7 +62,7 @@ export const featuredMenu: MenuCategory[] = [
     blurb: "Thoughtfully crafted meals from different cuisines, finished with our signature touch.",
     items: [
       { name: "Pasta Dishes", image: { alt: "Plated pasta dish" } },
-      { name: "Grilled Meals", image: { alt: "Grilled meal" } },
+      { name: "Grilled Meals", image: { src: "/images/dishes/grilled-croaker.jpg", alt: "Spiced whole grilled Croaker fish" } },
       { name: "Modern Cuisine", image: { alt: "Modern plated cuisine" } },
     ],
   },
@@ -106,6 +106,7 @@ export const homeServices = [
 export const services = [
   {
     id: "everyday-meals",
+    image: "/images/dishes/porridge-yam-hotpot.jpg",
     title: "Everyday Meals",
     text: "Delicious, freshly prepared meals for individuals and families who desire quality food without the stress of cooking.",
     list: [] as string[],
@@ -114,6 +115,7 @@ export const services = [
   },
   {
     id: "meal-plans",
+    image: "/images/dishes/delta-banga-stew.jpg",
     title: "Meal Plans",
     text: "Our weekday food subscription takes lunch off your to-do list: five freshly prepared meals, Monday to Friday, delivered around 12 noon. Choose the Lite, Standard or Elite package and pay weekly or monthly.",
     list: ["Lite, Standard & Elite packages", "Delivered around 12 noon, Mon to Fri", "Weekly or monthly payment", "Weekend food bowls available separately"],
@@ -122,6 +124,7 @@ export const services = [
   },
   {
     id: "catering",
+    image: "/images/dishes/grilled-croaker.jpg",
     title: "Event Catering & Hospitality",
     text: "Elegant food experiences, with warm and refined hospitality, for:",
     list: ["Birthdays", "Weddings", "Corporate events", "Celebrations", "Private gatherings"],
@@ -130,6 +133,7 @@ export const services = [
   },
   {
     id: "private-dining",
+    image: "/images/dishes/oha-executive-blend.jpg",
     title: "African Fusion & Private Dining",
     text: "African fusion meals and intimate private dining, creating warm and refined culinary experiences. Available for booking and travel.",
     list: [] as string[],
@@ -138,6 +142,7 @@ export const services = [
   },
   {
     id: "desserts-drinks",
+    image: undefined as string | undefined,
     title: "Cakes, Small Chops, Desserts & Drinks",
     text: "Professionally trained in baking, pastries, desserts and drinks, we bring the finishing touches to your celebrations and events.",
     list: ["Celebration cakes & cupcakes", "Small chops platters", "Parfaits, yoghurts & ice cream", "Zobo, Chapman, smoothies & mocktails", "Barbecue & grills"],
