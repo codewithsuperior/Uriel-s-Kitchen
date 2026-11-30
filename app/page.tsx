@@ -29,30 +29,13 @@ export default function Home() {
   return (
     <>
       {/* 1. Hero */}
-      <section className="relative flex min-h-[100svh] items-end overflow-hidden bg-burgundy-950 lg:items-center">
-        {/* Phone & tablet: Chef Uriel fills the hero, softly blurred */}
-        <Image
-          src={chef.photo}
-          alt=""
-          fill
-          priority
-          sizes="(min-width: 1024px) 1px, 100vw"
-          className="scale-110 object-cover object-[50%_20%] blur-[2px] lg:hidden"
-        />
-        <div
-          className="absolute inset-0 bg-gradient-to-b from-burgundy-950/30 via-burgundy-950/55 to-burgundy-950 lg:hidden"
-          aria-hidden
-        />
-        {/* Laptop: brand background */}
-        <ImageSlot image={hero.image} className="absolute inset-0 hidden lg:block" sizes="100vw" />
-        <div
-          className="absolute inset-0 hidden bg-gradient-to-b from-burgundy-950/85 via-burgundy-900/75 to-burgundy-950/95 lg:block"
-          aria-hidden
-        />
-
-        <div className="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-12 px-6 pb-14 pt-28 lg:grid-cols-[1fr_1.1fr] lg:px-4 lg:pb-16 lg:pt-32">
-          {/* Text: kept short */}
-          <div className="text-center lg:text-left">
+      <section className="relative flex min-h-[100svh] items-center justify-center overflow-hidden bg-burgundy-950">
+        <ImageSlot image={hero.image} className="absolute inset-0" sizes="100vw" priority />
+        <div className="absolute inset-0 bg-gradient-to-b from-burgundy-950/85 via-burgundy-900/75 to-burgundy-950/95" aria-hidden />
+        <div className="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-12 px-4 pb-16 pt-28 lg:grid-cols-[1fr_1.1fr] lg:pt-32">
+          {/* Text */}
+          <div className="order-2 text-center lg:order-1 lg:text-left">
+            <p className="mb-5 text-xs font-semibold uppercase tracking-[0.5em] text-cream-200/85">Welcome to</p>
             <h1>
               <span className="sr-only">
                 {site.name}: {site.tagline}
@@ -60,17 +43,14 @@ export default function Home() {
               <Logo
                 size={220}
                 priority
-                className="hidden h-48 w-48 shadow-2xl shadow-black/50 ring-1 ring-gold-500/50 lg:block"
+                className="mx-auto h-44 w-44 shadow-2xl shadow-black/50 ring-1 ring-gold-500/50 sm:h-52 sm:w-52 lg:mx-0"
               />
             </h1>
-            <p className="font-display text-4xl leading-tight text-cream-50 drop-shadow-lg sm:text-5xl lg:mt-8 lg:text-4xl lg:italic lg:text-cream-100">
-              {brandLine}
-            </p>
+            <p className="mt-7 font-display text-2xl italic text-cream-100 sm:text-3xl">{brandLine}</p>
             <span className="gold-rule mx-auto mt-5 lg:mx-0" aria-hidden />
-            <p className="mx-auto mt-5 max-w-md text-base leading-relaxed text-cream-200/90 sm:text-lg lg:mx-0">
-              {hero.intro}
-            </p>
-            <div className="mt-8 flex flex-wrap justify-center gap-3 sm:gap-4 lg:justify-start">
+            <p className="mt-5 text-xs font-semibold uppercase tracking-[0.35em] text-gold-300">{site.motto}</p>
+            <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-cream-200/90 lg:mx-0">{hero.intro}</p>
+            <div className="mt-9 flex flex-wrap justify-center gap-4 lg:justify-start">
               <Button href={whatsappLink()}>Order Now</Button>
               <Button href="/menu" variant="cream">
                 View Menu
@@ -78,8 +58,8 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Laptop: spinning plate with Chef Uriel beside it */}
-          <div className="relative hidden w-full lg:block">
+          {/* Spinning plate with Chef Uriel beside it */}
+          <div className="relative order-1 mx-auto w-full max-w-[22rem] sm:max-w-md lg:order-2 lg:max-w-none">
             <div className="ml-auto w-[78%]">
               <SpinningPlate src={hero.plate.src} alt={hero.plate.alt} />
             </div>
