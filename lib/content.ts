@@ -862,6 +862,18 @@ export const dishes: Dish[] = [
       alt: "Herb-seasoned soft grilled chicken drumsticks on a plate",
     },
   },
+  {
+    id: "peppered-old-layer-chicken",
+    name: "Fried & Pepper-Dipped Old Layer Chicken",
+    description:
+      "A full old layer chicken, fried and dipped in a rich, spicy pepper sauce with sliced onions. Firm, flavourful and made for sharing.",
+    price: 25000,
+    priceUnit: "per chicken",
+    image: {
+      src: "/images/dishes/peppered-old-layer-chicken.jpg",
+      alt: "Fried old layer chicken pieces coated in red pepper sauce and onions",
+    },
+  },
 ];
 
 /* ---------- Signature sides (individually priced) ---------- */
