@@ -563,6 +563,7 @@ export const monthlyRotation = [
  * a photo show a branded placeholder; add an entry here when a photo arrives.
  */
 export const rotationPhotos: Partial<Record<string, { src: string; alt: string }>> = {
+  "Agoyin Beans, Plantain & Fish": { src: "/images/dishes/agoyin-beans.jpg", alt: "Mashed Agoyin beans with palm oil sauce" },
   "Yam Porridge & Boiled Fish": { src: "/images/dishes/porridge-yam-hotpot.jpg", alt: "Herb-infused yam porridge" },
   "White Rice & Banga Stew with Offal": { src: "/images/dishes/delta-banga-stew.jpg", alt: "Banga stew in a black bowl" },
   "White Soup with Offal & Swallow": { src: "/images/dishes/ofe-nsala.jpg", alt: "White soup with assorted offal" },
@@ -805,6 +806,22 @@ export const dishes: Dish[] = [
     image: {
       src: "/images/dishes/ofada-rice-stew.jpg",
       alt: "Ofada rice on a leaf with offal stew, boiled egg and fried plantain",
+    },
+  },
+  {
+    id: "honey-glazed-agoyin-beans",
+    name: "Honey Glazed Mashed Agoyin Beans with Peppered Croaker Fish",
+    description:
+      "Silky honey beans puree served with caramelized plantain strips, a premium peppered fish, and an aromatic dark palm oil reduction.",
+    price: 15000,
+    image: {
+      src: "/images/dishes/agoyin-beans.jpg",
+      alt: "Mashed honey beans topped with dark Agoyin palm oil sauce in a white bowl",
+    },
+    side: {
+      label: "With caramelized plantain",
+      src: "/images/dishes/fried-plantain.jpg",
+      alt: "Golden caramelized plantain strips on a wooden tray",
     },
   },
 ];
