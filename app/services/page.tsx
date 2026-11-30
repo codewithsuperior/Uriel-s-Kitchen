@@ -18,7 +18,7 @@ export default function ServicesPage() {
         Everyday meals, meal plans, event catering, and private dining, all cooked with passion and served with love.
       </PageHero>
 
-      <div className="px-4 py-24">
+      <div className="px-4 py-16 sm:py-24">
         <div className="mx-auto max-w-6xl space-y-20">
           {services.map((s, i) => (
             <section
@@ -62,7 +62,7 @@ export default function ServicesPage() {
         </div>
       </div>
 
-      <section className="bg-motif bg-burgundy-900 px-4 py-24">
+      <section className="bg-motif bg-burgundy-900 px-4 py-16 sm:py-24">
         <SectionHeading eyebrow="Why choose us" title="Why Choose Uriel Cuisine?" tone="dark" />
         <ul className="mx-auto mt-12 grid max-w-4xl gap-4 sm:grid-cols-2">
           {whyChoose.map((w) => (
@@ -76,7 +76,7 @@ export default function ServicesPage() {
         </ul>
       </section>
 
-      <section className="px-4 py-24 text-center">
+      <section className="px-4 py-16 sm:py-24 text-center">
         <SectionHeading eyebrow="Our promise" title="More Than Food">
           <p>Every package from Uriel Cuisine carries more than food.</p>
           <p className="mt-6 font-display text-2xl italic leading-relaxed text-burgundy-800">

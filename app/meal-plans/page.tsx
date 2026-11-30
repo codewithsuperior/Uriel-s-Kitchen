@@ -4,16 +4,15 @@ import { Button, PageHero, SectionHeading } from "@/components/ui";
 import { Icon } from "@/components/Icon";
 import { PlanCards } from "@/components/PlanCards";
 import { PlanComparison } from "@/components/PlanComparison";
+import { RotationTabs } from "@/components/RotationTabs";
 import { OrderCTA } from "@/components/OrderCTA";
 import {
   lunchPlan,
-  monthlyRotation,
   naira,
   paymentOptions,
   subscriptionIntro,
   subscriptionPlans,
   subscriptionPromise,
-  weekdays,
   weekendBowls,
 } from "@/lib/content";
 import { whatsappLink } from "@/lib/site";
@@ -35,7 +34,7 @@ export default function MealPlansPage() {
       </PageHero>
 
       {/* Packages */}
-      <section className="px-4 py-24">
+      <section className="px-4 py-16 sm:py-24">
         <SectionHeading eyebrow="Our subscription packages" title="Understanding Our Packages">
           {subscriptionIntro.paragraphs.map((p) => (
             <p key={p.slice(0, 20)} className="mt-3 first:mt-0">
@@ -43,22 +42,21 @@ export default function MealPlansPage() {
             </p>
           ))}
         </SectionHeading>
-        <div className="mt-16">
+        <div className="mt-10 sm:mt-16">
           <PlanCards />
         </div>
       </section>
 
       {/* Comparison */}
-      <section className="bg-cream-100 px-4 py-24">
+      <section className="bg-cream-100 px-4 py-16 sm:py-24">
         <SectionHeading eyebrow="Side by side" title="Compare the Packages" />
         <div className="mt-12">
           <PlanComparison />
         </div>
-        <p className="mt-4 text-center text-xs text-ink/55 sm:hidden">Swipe the table sideways to see every package.</p>
       </section>
 
       {/* Payment */}
-      <section className="px-4 py-24">
+      <section className="px-4 py-16 sm:py-24">
         <SectionHeading eyebrow="Simple and flexible" title="How Payment Works">
           We offer two payment arrangements.
         </SectionHeading>
@@ -88,43 +86,18 @@ export default function MealPlansPage() {
       </section>
 
       {/* Monthly rotation */}
-      <section className="bg-motif bg-burgundy-950 px-4 py-24">
+      <section className="bg-motif bg-burgundy-950 px-4 py-16 sm:py-24">
         <SectionHeading eyebrow="Weekdays monthly subscription" title="This Month's Menu" tone="dark">
           A four-week rotation, Monday to Friday, so every week brings something new to your table.
         </SectionHeading>
 
-        <div className="mx-auto mt-14 max-w-6xl space-y-5">
-          {monthlyRotation.map((w) => (
-            <article
-              key={w.week}
-              className="grid overflow-hidden border border-gold-500/40 bg-burgundy-900/60 lg:grid-cols-[13rem_1fr]"
-            >
-              <header className="flex items-center gap-4 border-b border-gold-500/30 p-6 lg:flex-col lg:justify-center lg:border-b-0 lg:border-r lg:text-center">
-                <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-gold-500 text-gold-400">
-                  <Icon name={w.icon} className="h-6 w-6" />
-                </span>
-                <div>
-                  <h3 className="font-display text-3xl font-semibold text-gold-400">Week {w.week}</h3>
-                  <p className="text-xs font-semibold uppercase tracking-[0.2em] text-cream-200/85">{w.theme}</p>
-                </div>
-              </header>
-              <ol className="grid divide-y divide-gold-500/15 sm:grid-cols-5 sm:divide-x sm:divide-y-0">
-                {w.meals.map((meal, i) => (
-                  <li key={meal} className="flex gap-4 p-5 sm:flex-col sm:gap-2 sm:text-center">
-                    <span className="w-24 shrink-0 text-[0.65rem] font-semibold uppercase tracking-[0.25em] text-gold-400 sm:w-auto">
-                      {weekdays[i]}
-                    </span>
-                    <span className="font-display text-lg leading-snug text-cream-50">{meal}</span>
-                  </li>
-                ))}
-              </ol>
-            </article>
-          ))}
+        <div className="mt-10 sm:mt-14">
+          <RotationTabs />
         </div>
       </section>
 
       {/* Weekend bowls */}
-      <section className="px-4 py-24">
+      <section className="px-4 py-16 sm:py-24">
         <div className="mx-auto grid max-w-5xl items-center gap-10 md:grid-cols-[1fr_1.3fr]">
           <div className="bg-motif flex aspect-square items-center justify-center rounded-full border-2 border-gold-500 bg-burgundy-900 p-10 text-center">
             <div>
@@ -152,7 +125,7 @@ export default function MealPlansPage() {
       </section>
 
       {/* Agbara */}
-      <section className="bg-cream-100 px-4 py-20">
+      <section className="bg-cream-100 px-4 py-14 sm:py-20">
         <div className="mx-auto grid max-w-5xl items-center gap-10 md:grid-cols-[1.2fr_1fr]">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.35em] text-forest-700">
@@ -174,7 +147,7 @@ export default function MealPlansPage() {
       </section>
 
       {/* Promise */}
-      <section className="px-4 py-20 text-center">
+      <section className="px-4 py-14 sm:py-20 text-center">
         <SectionHeading eyebrow="The Uriel Cuisine promise" title="Eating well, without the stress">
           {subscriptionPromise.paragraphs.slice(1).map((p) => (
             <p key={p.slice(0, 20)} className="mt-3 first:mt-0">

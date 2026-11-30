@@ -36,7 +36,7 @@ export default function OurStory() {
         My name is {site.chef.shortName}.
       </PageHero>
 
-      <article className="px-4 py-20">
+      <article className="px-4 py-14 sm:py-20">
         <div className="mx-auto grid max-w-6xl gap-14 lg:grid-cols-[1fr_1.6fr]">
           <aside className="lg:sticky lg:top-28 lg:self-start">
             <ImageSlot
@@ -131,12 +131,12 @@ export default function OurStory() {
       </article>
 
       {/* Training & certifications */}
-      <section id="certifications" className="scroll-mt-24 bg-motif bg-burgundy-900 px-4 py-24">
+      <section id="certifications" className="scroll-mt-24 bg-motif bg-burgundy-900 px-4 py-16 sm:py-24">
         <SectionHeading eyebrow="Trained & certified" title="Training & Certifications" tone="dark">
           Formal culinary training became an opportunity to refine and expand what I already knew, from catering and
           baking to pastries, desserts and drinks.
         </SectionHeading>
-        <ul className="mx-auto mt-14 grid max-w-6xl gap-6 md:grid-cols-2">
+        <ul className="mx-auto mt-10 sm:mt-14 grid max-w-6xl gap-6 md:grid-cols-2">
           {certifications.map((c) => (
             <li
               key={c.course}
@@ -162,9 +162,9 @@ export default function OurStory() {
         </ul>
       </section>
 
-      <section className="bg-cream-100 px-4 py-24">
+      <section className="bg-cream-100 px-4 py-16 sm:py-24">
         <SectionHeading eyebrow="Our philosophy" title="At Uriel Cuisine, we believe" />
-        <div className="mx-auto mt-14 grid max-w-6xl gap-6 md:grid-cols-3">
+        <div className="mx-auto mt-10 sm:mt-14 grid max-w-6xl gap-6 md:grid-cols-3">
           {philosophy.map((p, i) => (
             <div key={p.title} className="border-t-2 border-gold-500 bg-white p-8 shadow-sm">
               <span className="font-display text-5xl text-gold-500/60">0{i + 1}</span>
@@ -173,7 +173,7 @@ export default function OurStory() {
             </div>
           ))}
         </div>
-        <div className="mx-auto mt-14 max-w-3xl space-y-5 text-center text-lg leading-relaxed text-ink/80">
+        <div className="mx-auto mt-10 sm:mt-14 max-w-3xl space-y-5 text-center text-lg leading-relaxed text-ink/80">
           {brandPhilosophy.map((para) => (
             <p key={para.slice(0, 24)}>{para}</p>
           ))}
@@ -181,9 +181,9 @@ export default function OurStory() {
       </section>
 
       {/* Vision & Mission */}
-      <section className="px-4 py-24">
+      <section className="px-4 py-16 sm:py-24">
         <SectionHeading eyebrow="Why we exist" title={brandLine} />
-        <div className="mx-auto mt-14 grid max-w-6xl gap-6 md:grid-cols-2">
+        <div className="mx-auto mt-10 sm:mt-14 grid max-w-6xl gap-6 md:grid-cols-2">
           {[
             { icon: "eye" as const, title: "Our Vision", text: vision, tone: "bg-forest-900" },
             { icon: "target" as const, title: "Our Mission", text: mission, tone: "bg-burgundy-900" },
@@ -200,9 +200,9 @@ export default function OurStory() {
       </section>
 
       {/* Core values */}
-      <section className="bg-cream-100 px-4 py-24">
+      <section className="bg-cream-100 px-4 py-16 sm:py-24">
         <SectionHeading eyebrow="What guides us" title="Our Core Values" />
-        <ul className="mx-auto mt-14 grid max-w-6xl gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mx-auto mt-10 sm:mt-14 grid max-w-6xl gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {coreValues.map((v, i) => (
             <li
               key={v.title}
@@ -223,7 +223,7 @@ export default function OurStory() {
       </section>
 
       {/* Purpose & Manifesto */}
-      <section className="bg-motif bg-burgundy-950 px-4 py-24 text-cream-100">
+      <section className="bg-motif bg-burgundy-950 px-4 py-16 sm:py-24 text-cream-100">
         <div className="mx-auto max-w-3xl text-center">
           <p className="text-xs font-semibold uppercase tracking-[0.35em] text-gold-400">Our purpose</p>
           <p className="mt-5 font-display text-3xl italic leading-snug text-cream-50 sm:text-4xl">{purpose}</p>
@@ -238,7 +238,7 @@ export default function OurStory() {
               </li>
             ))}
           </ul>
-          <div className="mt-14 text-center font-display text-2xl leading-relaxed sm:text-3xl">
+          <div className="mt-10 sm:mt-14 text-center font-display text-2xl leading-relaxed sm:text-3xl">
             {manifesto.closing.map((l, i) => (
               <p key={l} className={i === manifesto.closing.length - 1 ? "mt-3 italic text-gold-400" : "text-cream-50"}>
                 {l}
@@ -248,7 +248,7 @@ export default function OurStory() {
         </div>
       </section>
 
-      <section className="px-4 py-24 text-center">
+      <section className="px-4 py-16 sm:py-24 text-center">
         <div className="mx-auto max-w-2xl">
           <p className="text-xs font-semibold uppercase tracking-[0.35em] text-forest-700">Customer appreciation</p>
           <h2 className="mt-3 font-display text-4xl font-semibold text-burgundy-900">

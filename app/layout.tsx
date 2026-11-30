@@ -3,6 +3,7 @@ import { Cormorant_Garamond, Inter } from "next/font/google";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { TrustStrip } from "@/components/TrustStrip";
+import { WhatsAppFab } from "@/components/WhatsAppFab";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -49,6 +50,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <TrustStrip />
+        <WhatsAppFab />
         <Footer />
       </body>
     </html>

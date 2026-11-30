@@ -31,7 +31,7 @@ export default function ContactPage() {
         Place your order today.
       </PageHero>
 
-      <section className="px-4 py-24">
+      <section className="px-4 py-16 sm:py-24">
         <ul className="mx-auto grid max-w-5xl gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {channels.map((c) => {
             const inner = (
@@ -63,7 +63,7 @@ export default function ContactPage() {
           })}
         </ul>
 
-        <div className="mx-auto mt-16 max-w-3xl bg-forest-900 px-8 py-12 text-center text-cream-100">
+        <div className="mx-auto mt-10 sm:mt-16 max-w-3xl bg-forest-900 px-8 py-12 text-center text-cream-100">
           <h2 className="font-display text-3xl text-gold-400">The quickest way to order</h2>
           <p className="mt-3 text-cream-200/85">
             Send us a WhatsApp message with what you&apos;d like, your delivery location, and your preferred time, and
