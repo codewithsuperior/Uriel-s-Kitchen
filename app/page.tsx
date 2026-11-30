@@ -235,7 +235,7 @@ export default function Home() {
               </span>
               <span>
                 <span className="font-semibold">Professionally trained &amp; certified</span> in food safety, catering, baking, pastries,
-                desserts and drinks
+                desserts and drinks, including Hilda Baci&apos;s Record-Breaking Online Cooking Class
               </span>
             </Link>
             <div className="mt-8">
