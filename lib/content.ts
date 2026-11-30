@@ -850,6 +850,18 @@ export const dishes: Dish[] = [
       alt: "A pot full of crispy golden fried chicken drumsticks",
     },
   },
+  {
+    id: "soft-grilled-drumsticks",
+    name: "Soft Grilled Drumsticks",
+    description:
+      "Tender, juicy chicken drumsticks, herb-seasoned and gently grilled to a golden glaze. Sold by the kilo, perfect for parties and family trays.",
+    price: 18000,
+    priceUnit: "per kg",
+    image: {
+      src: "/images/dishes/soft-grilled-drumsticks.jpg",
+      alt: "Herb-seasoned soft grilled chicken drumsticks on a plate",
+    },
+  },
 ];
 
 /* ---------- Signature sides (individually priced) ---------- */
