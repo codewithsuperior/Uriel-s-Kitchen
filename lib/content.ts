@@ -91,8 +91,8 @@ export const signatureMeals = [
 export const lunchPlan = {
   title: "Weekday Lunch Subscription",
   location: "Agbara",
-  text: "For busy professionals in Agbara. We deliver fresh meals, homemade zobo, and fruit daily.",
-  includes: ["A freshly prepared lunch", "Homemade zobo", "Fresh fruit"],
+  text: "Weekday lunch for busy professionals in Agbara: fresh meals delivered around 12 noon, Monday to Friday, with drinks and fruit on our Standard and Elite packages.",
+  includes: ["A freshly prepared lunch", "Water with every meal", "Drinks & fruit on higher packages"],
   schedule: "Monday to Friday",
 };
 
@@ -115,8 +115,8 @@ export const services = [
   {
     id: "meal-plans",
     title: "Meal Plans",
-    text: "Convenient weekly meal solutions designed for busy professionals and families, including our weekday lunch subscription in Agbara: fresh meals, homemade zobo, and fruit delivered daily.",
-    list: ["Weekday lunch delivery in Agbara", "Fresh meals, homemade zobo & fruit", "Weekly plans for families"],
+    text: "Our weekday food subscription takes lunch off your to-do list: five freshly prepared meals, Monday to Friday, delivered around 12 noon. Choose the Lite, Standard or Elite package and pay weekly or monthly.",
+    list: ["Lite, Standard & Elite packages", "Delivered around 12 noon, Mon to Fri", "Weekly or monthly payment", "Weekend food bowls available separately"],
     cta: "Ask About Meal Plans",
     message: "Hello Uriel Cuisine! I'd like to know more about your meal plans.",
   },
@@ -341,32 +341,149 @@ export const foodBowls: FoodBowl[] = [
   },
 ];
 
-export const subscriptionPlans = [
+/* ---------- Uriel Cuisine Food Subscription (from the subscription document) ---------- */
+
+export const subscriptionIntro = {
+  headline: "Your Weekday Meals, Thoughtfully Handled.",
+  paragraphs: [
+    "At Uriel Cuisine, we have created three subscription categories to accommodate different budgets, appetites and lifestyle preferences.",
+    "Each package offers five days of weekday meal delivery, Monday to Friday, with a different meal thoughtfully prepared for each day.",
+    "However, what distinguishes the packages goes beyond the meals. From the accompanying refreshments to the packaging and overall presentation, each subscription category offers a different experience.",
+  ],
+};
+
+export type SubscriptionPlan = {
+  id: "lite" | "standard" | "elite";
+  name: string;
+  price: number;
+  slogan: string;
+  summary: string;
+  includes: string[];
+  experience: string;
+  idealFor: string;
+  tone: "forest" | "burgundy" | "gold";
+  badge?: string;
+};
+
+export const subscriptionPlans: SubscriptionPlan[] = [
   {
     id: "lite",
     name: "Lite",
     price: 25000,
-    tagline: "Perfect for light eaters or simple lifestyles.",
+    slogan: "Simple. Convenient. Satisfying.",
+    summary:
+      "Designed for individuals who want to enjoy the convenience of having their weekday lunch taken care of without stretching their budget.",
+    includes: [
+      "Five freshly prepared weekday meals, Monday to Friday",
+      "A different meal every day",
+      "Standard meal portions",
+      "A bottle of water with each meal",
+      "Light package-specific food packaging",
+      "Daily delivery around 12 noon",
+    ],
+    experience:
+      "A straightforward, convenient and satisfying lunch arrangement for people who want to eat well without worrying about sourcing their daily meals.",
+    idealFor:
+      "Students, young professionals, individuals living alone, entrepreneurs and anyone seeking an affordable weekday meal solution.",
     tone: "forest",
   },
   {
     id: "standard",
     name: "Standard",
-    price: 35000,
-    tagline: "Balanced meals for a healthy everyday lifestyle.",
+    price: 40000,
+    slogan: "More variety. More satisfaction. More convenience.",
+    summary:
+      "Designed for subscribers who desire a more enhanced everyday meal experience, with more generous portions and additional refreshments.",
+    includes: [
+      "Five freshly prepared weekday meals, Monday to Friday",
+      "A different meal every day",
+      "Enhanced meal portions",
+      "A bottle of water with each meal",
+      "An additional drink with each meal",
+      "Standard package-specific food packaging",
+      "Daily delivery around 12 noon",
+    ],
+    experience:
+      "An enhanced lunch experience that combines satisfying meals with additional refreshments and a more elevated presentation.",
+    idealFor:
+      "Busy professionals, working parents, business owners and individuals who appreciate more generous meals and additional value.",
     tone: "burgundy",
-    featured: true,
   },
   {
     id: "elite",
     name: "Elite",
-    price: 50000,
-    tagline: "Premium experience for those who expect the best.",
+    price: 80000,
+    slogan: "Premium nourishment. Elevated presentation. Exceptional convenience.",
+    summary:
+      "Our premium weekday meal subscription, going beyond everyday lunch with additional refreshments, fruits and premium packaging.",
+    includes: [
+      "Five freshly prepared weekday meals, Monday to Friday",
+      "A different meal every day",
+      "Premium and more generous meal portions",
+      "A bottle of water with each meal",
+      "An additional drink with each meal",
+      "A fruit serving with each meal",
+      "Premium Elite-specific food packaging",
+      "A gratitude card",
+      "A next-day meal update card",
+      "Daily delivery around 12 noon",
+    ],
+    experience:
+      "A thoughtfully assembled meal experience that brings together delicious food, refreshments, fruit and premium presentation. Every delivery is designed to feel like a complete and considered food experience.",
+    idealFor:
+      "Executives, senior professionals, entrepreneurs, individuals with demanding lifestyles and customers who appreciate premium food, thoughtful presentation and convenience.",
     tone: "gold",
+    badge: "Premium",
   },
-] as const;
+];
 
-export const planFeatures = ["Nutritious meals", "Reliable delivery", "Flexible plan"];
+/** Comparison rows: `true` = included, `false` = not included, string = the plan's specific value. */
+export const planComparison: { label: string; values: [boolean | string, boolean | string, boolean | string] }[] = [
+  { label: "Five weekday meals, Monday to Friday", values: [true, true, true] },
+  { label: "A different meal every day", values: [true, true, true] },
+  { label: "Meal portions", values: ["Standard", "Enhanced", "Premium & more generous"] },
+  { label: "Bottle of water with each meal", values: [true, true, true] },
+  { label: "Additional drink with each meal", values: [false, true, true] },
+  { label: "Fruit serving with each meal", values: [false, false, true] },
+  { label: "Food packaging", values: ["Light", "Standard", "Premium Elite"] },
+  { label: "Gratitude card", values: [false, false, true] },
+  { label: "Next-day meal update card", values: [false, false, true] },
+  { label: "Daily delivery around 12 noon", values: [true, true, true] },
+];
+
+export const paymentOptions = {
+  options: [
+    {
+      title: "Weekly Subscription",
+      text: "Payment is made before the beginning of each subscription week. Pay before the weekend, and deliveries commence on Monday.",
+    },
+    {
+      title: "Monthly Subscription",
+      text: "Pay for your agreed monthly subscription period upfront, eliminating the need for weekly renewals.",
+    },
+  ],
+  note: "Regardless of the payment arrangement selected, weekday meals are delivered from Monday to Friday, around 12 noon.",
+};
+
+export const weekendBowls = {
+  title: "The Weekend Food Bowls",
+  eyebrow: "An additional offering",
+  paragraphs: [
+    "We understand that the need for convenient meals does not end on Friday. That is why we also offer specially prepared weekend food bowls for subscribers who would like to extend their convenience into Saturday and Sunday.",
+    "Weekend food bowls are a separate offering and are not included in the weekly or monthly weekday subscription fees. They are available at separate prices, depending on the selected bowl, meal combination and portion size.",
+    "Keep your weekday subscription and independently order weekend bowls whenever you need them.",
+  ],
+};
+
+export const subscriptionPromise = {
+  paragraphs: [
+    "We believe your time is valuable, and eating well should not become another task competing for your attention.",
+    "Our food subscription service is designed to remove the daily stress of deciding what to eat, searching for lunch or interrupting your schedule to source a satisfying meal.",
+    "Whether you choose Lite, Standard or Elite, you can trust us to thoughtfully plan and prepare your weekday meals.",
+  ],
+  title: "You have a week to conquer.",
+  closing: "Let us take lunch off your to-do list.",
+};
 
 export const trustPoints = [
   { icon: "leaf", label: "Fresh ingredients" },

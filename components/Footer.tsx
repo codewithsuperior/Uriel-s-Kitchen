@@ -84,7 +84,7 @@ export function Footer() {
         </div>
       </div>
       <div className="border-t border-cream-200/10 py-6 text-center text-xs text-cream-200/60">
-        © {site.name}. {site.tagline}.
+        © Uriel Cuisine Limited. {site.tagline}.
       </div>
     </footer>
   );

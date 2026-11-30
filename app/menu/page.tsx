@@ -87,6 +87,21 @@ export default function MenuPage() {
 
       <div className="px-4 py-20">
         <h2 className="sr-only">Signature food bowls</h2>
+        <aside className="mx-auto mb-10 flex max-w-5xl flex-col gap-4 border border-gold-500/40 bg-forest-900 p-6 text-cream-100 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <p className="font-display text-2xl text-gold-400">Also available as Weekend Food Bowls</p>
+            <p className="mt-1 text-sm text-cream-200/85">
+              Subscribers can extend their convenience into Saturday and Sunday. Ordered separately from the weekday
+              subscription; prices depend on the bowl, meal combination and portion size.
+            </p>
+          </div>
+          <Button
+            href={whatsappLink("Hello Uriel Cuisine! I'd like to order weekend food bowls.")}
+            className="shrink-0"
+          >
+            Order Weekend Bowls
+          </Button>
+        </aside>
         <div className="mx-auto max-w-5xl space-y-10">
           {foodBowls.map((bowl, i) => (
             <MenuGroup key={bowl.id} group={bowl} alt={i % 2 === 1} note="Message us for today's prices and availability." />
@@ -110,8 +125,8 @@ export default function MenuPage() {
       {/* Subscription teaser */}
       <section className="bg-motif bg-forest-900 px-4 py-20 text-center">
         <SectionHeading eyebrow="Eat well all week" title="Prefer a weekly plan?" tone="dark">
-          Our Lite, Standard and Elite subscriptions start from {naira(from)} a week, with a four-week rotating weekday
-          menu.
+          Our Lite, Standard and Elite packages start from {naira(from)} a week: five fresh weekday meals, delivered
+          around 12 noon, from a four-week rotating menu.
         </SectionHeading>
         <div className="mt-8">
           <Button href="/meal-plans">See Plans &amp; Prices</Button>

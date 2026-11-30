@@ -23,7 +23,7 @@ npm run lint
 | All page copy (menu, services, testimonials, …) | `lib/content.ts` |
 | Brand colours and fonts | `app/globals.css`, `app/layout.tsx` |
 | Pages | `app/page.tsx`, `app/our-story`, `app/menu`, `app/meal-plans`, `app/services`, `app/contact` |
-| Plan prices and the 4-week subscription menu | `subscriptionPlans`, `monthlyRotation` in `lib/content.ts` |
+| Subscription packages, prices, comparison, payment, weekend bowls, 4-week menu | `subscriptionPlans`, `planComparison`, `paymentOptions`, `weekendBowls`, `monthlyRotation` in `lib/content.ts` |
 
 ## Before launch (TODO)
 
