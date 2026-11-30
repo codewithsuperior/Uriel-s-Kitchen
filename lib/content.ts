@@ -11,7 +11,7 @@ export const hero = {
     "Authentic Nigerian favourites and continental delights, crafted with love.",
   image: { src: undefined, alt: "A beautifully arranged Nigerian meal on a luxury dining table" } as ImageRef,
   /** Top-down dish photo for the spinning plate. Without `src`, a decorative charger plate shows. */
-  plate: { src: undefined, alt: "A signature Uriel Cuisine dish on a gold-rimmed plate" } as ImageRef,
+  plate: { src: "/images/dishes/plate-top-down.jpg", alt: "Pineapple fried rice with prawns served in a pineapple" } as ImageRef,
 };
 
 export const chef = {
@@ -50,10 +50,10 @@ export const featuredMenu: MenuCategory[] = [
     title: "Taste of Nigeria",
     blurb: "Cherished Igbo delicacies and Nigerian classics, made the way home tastes.",
     items: [
-      { name: "Igbo Soups", image: { alt: "Traditional Igbo soup" } },
-      { name: "Traditional Dishes", image: { alt: "Traditional Nigerian dish" } },
-      { name: "Rice Dishes", image: { alt: "Nigerian rice dish" } },
-      { name: "Swallows", image: { alt: "Swallow served with soup" } },
+      { name: "Igbo Soups", image: { src: "/images/dishes/oha-executive-blend.jpg", alt: "Oha soup loaded with offal" } },
+      { name: "Traditional Dishes", image: { src: "/images/dishes/delta-banga-stew.jpg", alt: "Delta Banga Stew with goat meat" } },
+      { name: "Rice Dishes", image: { src: "/images/dishes/steamed-rice.jpg", alt: "Fluffy steamed white rice" } },
+      { name: "Swallows", image: { src: "/images/dishes/pounded-yam-cropped.jpg", alt: "Smooth pounded yam" } },
     ],
   },
   {
@@ -62,7 +62,7 @@ export const featuredMenu: MenuCategory[] = [
     blurb: "Thoughtfully crafted meals from different cuisines, finished with our signature touch.",
     items: [
       { name: "Pasta Dishes", image: { alt: "Plated pasta dish" } },
-      { name: "Grilled Meals", image: { alt: "Grilled meal" } },
+      { name: "Grilled Meals", image: { src: "/images/dishes/grilled-croaker.jpg", alt: "Spiced whole grilled Croaker fish" } },
       { name: "Modern Cuisine", image: { alt: "Modern plated cuisine" } },
     ],
   },
@@ -106,6 +106,7 @@ export const homeServices = [
 export const services = [
   {
     id: "everyday-meals",
+    image: "/images/dishes/porridge-yam-hotpot.jpg",
     title: "Everyday Meals",
     text: "Delicious, freshly prepared meals for individuals and families who desire quality food without the stress of cooking.",
     list: [] as string[],
@@ -114,6 +115,7 @@ export const services = [
   },
   {
     id: "meal-plans",
+    image: "/images/dishes/delta-banga-stew.jpg",
     title: "Meal Plans",
     text: "Our weekday food subscription takes lunch off your to-do list: five freshly prepared meals, Monday to Friday, delivered around 12 noon. Choose the Lite, Standard or Elite package and pay weekly or monthly.",
     list: ["Lite, Standard & Elite packages", "Delivered around 12 noon, Mon to Fri", "Weekly or monthly payment", "Weekend food bowls available separately"],
@@ -122,6 +124,7 @@ export const services = [
   },
   {
     id: "catering",
+    image: "/images/dishes/grilled-croaker.jpg",
     title: "Event Catering & Hospitality",
     text: "Elegant food experiences, with warm and refined hospitality, for:",
     list: ["Birthdays", "Weddings", "Corporate events", "Celebrations", "Private gatherings"],
@@ -130,6 +133,7 @@ export const services = [
   },
   {
     id: "private-dining",
+    image: "/images/dishes/oha-executive-blend.jpg",
     title: "African Fusion & Private Dining",
     text: "African fusion meals and intimate private dining, creating warm and refined culinary experiences. Available for booking and travel.",
     list: [] as string[],
@@ -138,6 +142,7 @@ export const services = [
   },
   {
     id: "desserts-drinks",
+    image: undefined as string | undefined,
     title: "Cakes, Small Chops, Desserts & Drinks",
     text: "Professionally trained in baking, pastries, desserts and drinks, we bring the finishing touches to your celebrations and events.",
     list: ["Celebration cakes & cupcakes", "Small chops platters", "Parfaits, yoghurts & ice cream", "Zobo, Chapman, smoothies & mocktails", "Barbecue & grills"],
@@ -643,5 +648,70 @@ export const treats: FoodBowl[] = [
     icon: "grill",
     title: "Barbecue & Grills",
     items: ["Barbecue Chicken", "Grilled Fish", "Suya-Spiced Grills", "Barbecue Platters"],
+  },
+];
+
+/* ---------- Signature dishes (individually priced) ---------- */
+
+export type Dish = {
+  id: string;
+  name: string;
+  description: string;
+  price: number;
+  image: { src: string; alt: string };
+  /** Optional accompaniment shown as a small inset photo. */
+  side?: { label: string; src: string; alt: string; /** Zoom in to crop borders in the photo. */ zoom?: boolean };
+};
+
+/** Add new priced dishes here; each gets its own card and WhatsApp order button on the Menu page. */
+export const dishes: Dish[] = [
+  {
+    id: "delta-banga-stew",
+    name: "Delta Banga Stew & Steamed Rice",
+    description:
+      "Rich stew made from fresh palm fruit concentrate, infused with traditional Delta spices and aromatic Beletientien leaves, loaded with tender cuts of slow-cooked goat meat, stock fish and dry fish.",
+    price: 25000,
+    image: {
+      src: "/images/dishes/delta-banga-stew.jpg",
+      alt: "Delta Banga Stew with goat meat in a black serving bowl",
+    },
+    side: {
+      label: "Served with steamed rice",
+      src: "/images/dishes/steamed-rice.jpg",
+      alt: "A dome of fluffy steamed white rice garnished with spring onions",
+    },
+  },
+  {
+    id: "porridge-yam-hotpot",
+    name: "Porridge Yam Hotpot with Whole Grilled Croaker Fillet",
+    description:
+      "Rich, herb-infused white yam porridge slow-cooked with shredded smoked catfish, topped with a perfectly seasoned grilled Croaker fish fillet.",
+    price: 15000,
+    image: {
+      src: "/images/dishes/porridge-yam-hotpot.jpg",
+      alt: "Herb-infused yam porridge in a white bowl",
+    },
+    side: {
+      label: "Topped with grilled Croaker fillet",
+      src: "/images/dishes/grilled-croaker.jpg",
+      alt: "Spiced whole grilled Croaker fish on a grill tray",
+    },
+  },
+  {
+    id: "supreme-oha-executive-blend",
+    name: "The Supreme Oha Executive Blend & Soft Poundo",
+    description:
+      "Velvety Oha soup thickened with cocoyam, heavily loaded with offal, giant snails, and dried stockfish. Served with smooth pounded yam.",
+    price: 20000,
+    image: {
+      src: "/images/dishes/oha-executive-blend.jpg",
+      alt: "Oha soup with offal and oha leaves in a white oval dish",
+    },
+    side: {
+      label: "Served with smooth pounded yam",
+      src: "/images/dishes/pounded-yam.jpg",
+      alt: "Smooth folded pounded yam on a black plate",
+      zoom: true,
+    },
   },
 ];

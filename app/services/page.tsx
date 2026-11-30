@@ -27,7 +27,7 @@ export default function ServicesPage() {
               className="grid scroll-mt-28 items-center gap-10 md:grid-cols-2"
             >
               <ImageSlot
-                image={{ alt: s.title }}
+                image={{ src: s.image, alt: s.title }}
                 label={s.title}
                 className={`aspect-[4/3] ${i % 2 === 1 ? "md:order-2" : ""}`}
                 sizes="(min-width: 768px) 50vw, 100vw"

@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { Button, PageHero, SectionHeading } from "@/components/ui";
 import { Icon } from "@/components/Icon";
 import { OrderCTA } from "@/components/OrderCTA";
-import { foodBowls, naira, subscriptionPlans, treats, type FoodBowl } from "@/lib/content";
+import { dishes, foodBowls, naira, subscriptionPlans, treats, type FoodBowl } from "@/lib/content";
+import { DishCard } from "@/components/DishCard";
 import { site, whatsappLink } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -72,6 +73,16 @@ export default function MenuPage() {
 
       <nav aria-label="Menu sections" className="sticky top-20 z-30 border-b border-cream-200 bg-cream-50/95 backdrop-blur">
         <ul className="mx-auto flex max-w-6xl gap-2 overflow-x-auto px-4 py-3">
+          {dishes.length > 0 && (
+            <li className="shrink-0">
+              <a
+                href="#signature-dishes"
+                className="inline-flex items-center gap-2 rounded-full border border-gold-500 bg-burgundy-900 px-4 py-2 text-xs font-semibold uppercase tracking-[0.15em] text-cream-50 hover:bg-burgundy-800"
+              >
+                <Icon name="star" className="h-4 w-4 text-gold-400" /> Signature Dishes
+              </a>
+            </li>
+          )}
           {all.map((b) => (
             <li key={b.id} className="shrink-0">
               <a
@@ -84,6 +95,19 @@ export default function MenuPage() {
           ))}
         </ul>
       </nav>
+
+      {dishes.length > 0 && (
+        <section id="signature-dishes" className="scroll-mt-32 bg-cream-100 px-4 py-14 sm:py-20">
+          <SectionHeading eyebrow="Chef Uriel's specials" title="Signature Dishes">
+            Individually priced dishes, freshly prepared to order.
+          </SectionHeading>
+          <div className="mx-auto mt-10 max-w-5xl space-y-8 sm:mt-12">
+            {dishes.map((d, i) => (
+              <DishCard key={d.id} dish={d} flip={i % 2 === 1} />
+            ))}
+          </div>
+        </section>
+      )}
 
       <div className="px-4 py-14 sm:py-20">
         <h2 className="sr-only">Signature food bowls</h2>
