@@ -11,7 +11,7 @@ export const hero = {
     "Authentic Nigerian favourites, African flavours, and continental delights crafted with love and excellence.",
   image: { src: undefined, alt: "A beautifully arranged Nigerian meal on a luxury dining table" } as ImageRef,
   /** Top-down dish photo for the spinning plate. Without `src`, a decorative charger plate shows. */
-  plate: { src: undefined, alt: "A signature Uriel Cuisine dish on a gold-rimmed plate" } as ImageRef,
+  plate: { src: "/images/dishes/plate-top-down.jpg", alt: "Pineapple fried rice with prawns served in a pineapple" } as ImageRef,
 };
 
 export const chef = {
