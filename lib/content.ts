@@ -828,6 +828,17 @@ export const dishes: Dish[] = [
     },
   },
   {
+    id: "rich-egusi-soup-bowl",
+    name: "Rich Egusi Soup Bowl with Assorted Protein",
+    description:
+      "A rich, generously portioned egusi soup bowl cooked in palm oil with leafy greens and a variety of proteins.",
+    price: 30000,
+    image: {
+      src: "/images/dishes/egusi-soup-bowl.jpg",
+      alt: "A large bowl of rich egusi soup with leafy greens and assorted protein",
+    },
+  },
+  {
     id: "suya-spice-grilled-drumsticks",
     name: "Suya Spice Grilled Drumsticks",
     description:
