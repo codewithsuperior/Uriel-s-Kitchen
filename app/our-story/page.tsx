@@ -137,12 +137,12 @@ export default function OurStory() {
           baking to pastries, desserts and drinks.
         </SectionHeading>
         <ul className="mx-auto mt-14 grid max-w-6xl gap-6 md:grid-cols-2">
-          {certifications.map((c, i) => (
+          {certifications.map((c) => (
             <li
               key={c.course}
               className={`flex gap-5 border p-7 ${
-                i === 0
-                  ? "border-gold-500 bg-burgundy-950/80 shadow-xl shadow-black/30 md:col-span-2"
+                "featured" in c && c.featured
+                  ? "border-gold-500 bg-burgundy-950/80 shadow-xl shadow-black/30"
                   : "border-gold-500/40 bg-burgundy-950/50"
               }`}
             >

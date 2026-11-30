@@ -234,7 +234,7 @@ export default function Home() {
                 <Icon name="star" className="h-4 w-4" />
               </span>
               <span>
-                <span className="font-semibold">Professionally trained &amp; certified</span> in catering, baking, pastries,
+                <span className="font-semibold">Professionally trained &amp; certified</span> in food safety, catering, baking, pastries,
                 desserts and drinks
               </span>
             </Link>

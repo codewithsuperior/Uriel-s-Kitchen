@@ -443,6 +443,16 @@ export const certifications = [
     detail: "28 July to 1 September 2023",
     date: "September 2023",
     icon: "crown",
+    featured: true,
+  },
+  {
+    institution: "Cursa e-learning platform",
+    award: "Certificate of Completion",
+    course: "Basic Food Safety",
+    detail: "Food safety and hygiene course",
+    date: "May 2026",
+    icon: "shield",
+    featured: true,
   },
   {
     institution: "Osas Cakes, Pastries 'n' Event Mgt",
