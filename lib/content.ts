@@ -825,3 +825,34 @@ export const dishes: Dish[] = [
     },
   },
 ];
+
+/* ---------- Signature sides (individually priced) ---------- */
+
+export type Side = {
+  id: string;
+  name: string;
+  description: string;
+  price?: number;
+  image: { src: string; alt: string };
+};
+
+/** Add new priced sides here; each gets a compact card and WhatsApp order button on the Menu page. */
+export const sides: Side[] = [
+  {
+    id: "coleslaw",
+    name: "Coleslaw",
+    description: "A healthy combination of crunchy vegetables, mixed with our signature cream to taste.",
+    price: 5000,
+    image: { src: "/images/dishes/coleslaw.jpg", alt: "Creamy coleslaw with shredded cabbage and carrots in a glass bowl" },
+  },
+  {
+    id: "suya-spice-chicken-salad",
+    name: "Suya Spice Chicken Salad",
+    description: "A variety of vegetables, mixed with suya-spiced chicken and our mixed cream to taste.",
+    // price: to be confirmed
+    image: {
+      src: "/images/dishes/suya-chicken-salad.jpg",
+      alt: "Creamy chicken salad with lettuce, sweetcorn, peas and carrots on a teal plate",
+    },
+  },
+];
