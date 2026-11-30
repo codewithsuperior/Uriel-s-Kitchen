@@ -9,7 +9,7 @@ export function OrderCTA({
   text?: string;
 }) {
   return (
-    <section className="bg-motif bg-forest-900 px-4 py-20 text-center">
+    <section className="bg-motif bg-forest-900 px-4 py-14 sm:py-20 text-center">
       <p className="mb-3 text-xs font-semibold uppercase tracking-[0.35em] text-gold-400">{site.name}</p>
       <h2 className="mx-auto max-w-2xl font-display text-4xl font-semibold text-cream-50 sm:text-5xl">{title}</h2>
       <p className="mx-auto mt-4 max-w-xl text-cream-200/85">{text}</p>

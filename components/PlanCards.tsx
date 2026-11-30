@@ -17,11 +17,19 @@ const toneStyles = {
 /** The three weekly subscription packages, each with its own WhatsApp sign-up message. */
 export function PlanCards() {
   return (
-    <ul className="mx-auto grid max-w-6xl gap-6 lg:grid-cols-3">
+    <>
+    <p className="mb-3 text-center text-xs font-semibold uppercase tracking-[0.2em] text-forest-700 lg:hidden">
+      Swipe to see all three packages →
+    </p>
+    <ul className="-mx-4 flex items-start snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto px-4 pb-4 pt-4 lg:mx-auto lg:items-stretch lg:grid lg:max-w-6xl lg:grid-cols-3 lg:gap-6 lg:overflow-visible lg:px-0 lg:pb-0">
       {subscriptionPlans.map((plan) => {
         const t = toneStyles[plan.tone];
         return (
-          <li key={plan.id} id={plan.id} className={`relative flex scroll-mt-28 flex-col border bg-cream-50 p-8 ${t.border}`}>
+          <li
+            key={plan.id}
+            id={plan.id}
+            className={`relative flex w-[86%] shrink-0 snap-center scroll-mt-28 flex-col border bg-cream-50 p-6 sm:w-[24rem] sm:p-8 lg:w-auto ${t.border}`}
+          >
             {plan.badge && (
               <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-gold-500 px-3 py-1 text-[0.6rem] font-semibold uppercase tracking-[0.2em] text-burgundy-950">
                 {plan.badge}
@@ -59,16 +67,21 @@ export function PlanCards() {
               </ul>
             </div>
 
-            <div className="mt-6 space-y-3 border-t border-gold-500/30 pt-5 text-sm">
-              <p className="italic leading-relaxed text-ink/70">
-                <span className="not-italic font-semibold text-burgundy-900">The experience: </span>
-                {plan.experience}
-              </p>
-              <p className="leading-relaxed text-ink/70">
-                <span className="font-semibold text-burgundy-900">Ideal for: </span>
-                {plan.idealFor}
-              </p>
-            </div>
+            <details className="group mt-6 border-t border-gold-500/30 pt-4 text-sm">
+              <summary className="flex cursor-pointer list-none items-center justify-between font-semibold text-burgundy-900 [&::-webkit-details-marker]:hidden">
+                The experience &amp; who it&apos;s for
+                <span className="text-gold-600 transition-transform group-open:rotate-45" aria-hidden>
+                  +
+                </span>
+              </summary>
+              <div className="mt-3 space-y-3">
+                <p className="italic leading-relaxed text-ink/70">{plan.experience}</p>
+                <p className="leading-relaxed text-ink/70">
+                  <span className="font-semibold text-burgundy-900">Ideal for: </span>
+                  {plan.idealFor}
+                </p>
+              </div>
+            </details>
 
             <div className="mt-auto pt-7">
               <a
@@ -86,5 +99,6 @@ export function PlanCards() {
         );
       })}
     </ul>
+    </>
   );
 }

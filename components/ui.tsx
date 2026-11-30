@@ -116,12 +116,12 @@ export function ImageSlot({
 
 export function PageHero({ eyebrow, title, children }: { eyebrow: string; title: string; children?: ReactNode }) {
   return (
-    <section className="bg-motif relative bg-burgundy-900 pb-20 pt-40 text-center sm:pt-44">
+    <section className="bg-motif relative bg-burgundy-900 pb-14 pt-32 text-center sm:pb-20 sm:pt-44">
       <div className="mx-auto max-w-3xl px-4">
         <p className="mb-4 text-xs font-semibold uppercase tracking-[0.4em] text-gold-400">{eyebrow}</p>
-        <h1 className="font-display text-5xl font-semibold text-cream-50 sm:text-6xl">{title}</h1>
+        <h1 className="font-display text-4xl font-semibold leading-tight text-cream-50 sm:text-6xl">{title}</h1>
         <span className="gold-rule mx-auto mt-6" aria-hidden />
-        {children && <div className="mt-6 text-lg leading-relaxed text-cream-200/85">{children}</div>}
+        {children && <div className="mt-6 text-base leading-relaxed text-cream-200/85 sm:text-lg">{children}</div>}
       </div>
     </section>
   );

@@ -97,11 +97,11 @@ export default function MenuPage() {
       </nav>
 
       {dishes.length > 0 && (
-        <section id="signature-dishes" className="scroll-mt-32 bg-cream-100 px-4 py-20">
+        <section id="signature-dishes" className="scroll-mt-32 bg-cream-100 px-4 py-14 sm:py-20">
           <SectionHeading eyebrow="Chef Uriel's specials" title="Signature Dishes">
             Individually priced dishes, freshly prepared to order.
           </SectionHeading>
-          <div className="mx-auto mt-12 max-w-5xl space-y-8">
+          <div className="mx-auto mt-10 max-w-5xl space-y-8 sm:mt-12">
             {dishes.map((d, i) => (
               <DishCard key={d.id} dish={d} flip={i % 2 === 1} />
             ))}
@@ -109,7 +109,7 @@ export default function MenuPage() {
         </section>
       )}
 
-      <div className="px-4 py-20">
+      <div className="px-4 py-14 sm:py-20">
         <h2 className="sr-only">Signature food bowls</h2>
         <aside className="mx-auto mb-10 flex max-w-5xl flex-col gap-4 border border-gold-500/40 bg-forest-900 p-6 text-cream-100 sm:flex-row sm:items-center sm:justify-between">
           <div>
@@ -134,12 +134,12 @@ export default function MenuPage() {
       </div>
 
       {/* Desserts, drinks & small chops */}
-      <section id="desserts-drinks-small-chops" className="scroll-mt-32 bg-cream-100 px-4 py-24">
+      <section id="desserts-drinks-small-chops" className="scroll-mt-32 bg-cream-100 px-4 py-16 sm:py-24">
         <SectionHeading eyebrow="Sweet treats & refreshments" title="Desserts, Drinks & Small Chops">
           Cakes, pastries, small chops, desserts, drinks and grills, made with the same care as every meal. Available to
           order and for events.
         </SectionHeading>
-        <div className="mx-auto mt-14 max-w-5xl space-y-10">
+        <div className="mx-auto mt-10 sm:mt-14 max-w-5xl space-y-10">
           {treats.map((t, i) => (
             <MenuGroup key={t.id} group={t} alt={i % 2 === 0} note="Available on request. Message us for prices." />
           ))}
@@ -147,7 +147,7 @@ export default function MenuPage() {
       </section>
 
       {/* Subscription teaser */}
-      <section className="bg-motif bg-forest-900 px-4 py-20 text-center">
+      <section className="bg-motif bg-forest-900 px-4 py-14 sm:py-20 text-center">
         <SectionHeading eyebrow="Eat well all week" title="Prefer a weekly plan?" tone="dark">
           Our Lite, Standard and Elite packages start from {naira(from)} a week: five fresh weekday meals, delivered
           around 12 noon, from a four-week rotating menu.
@@ -158,7 +158,7 @@ export default function MenuPage() {
       </section>
 
       {/* Custom & catalogue */}
-      <section className="px-4 py-20 text-center">
+      <section className="px-4 py-14 sm:py-20 text-center">
         <SectionHeading eyebrow="Something special in mind?" title="Custom Menus">
           Custom menu options are available for events and special requests. You can also browse our dishes in our
           WhatsApp catalogue.
