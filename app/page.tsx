@@ -1,0 +1,232 @@
+import Link from "next/link";
+import { ArrowRight, Check, Quote } from "lucide-react";
+import { Button, ImageSlot, SectionHeading } from "@/components/ui";
+import { Icon } from "@/components/Icon";
+import { OrderCTA } from "@/components/OrderCTA";
+import {
+  experience,
+  featuredMenu,
+  hero,
+  homeServices,
+  lunchPlan,
+  packaging,
+  testimonials,
+} from "@/lib/content";
+import { site, whatsappLink } from "@/lib/site";
+
+export default function Home() {
+  return (
+    <>
+      {/* 1. Hero */}
+      <section className="relative flex min-h-[100svh] items-center justify-center overflow-hidden bg-burgundy-950">
+        <ImageSlot image={hero.image} className="absolute inset-0" sizes="100vw" priority />
+        <div className="absolute inset-0 bg-gradient-to-b from-burgundy-950/85 via-burgundy-900/75 to-burgundy-950/95" aria-hidden />
+        <div className="relative z-10 mx-auto max-w-3xl px-4 pb-16 pt-32 text-center">
+          <p className="mb-5 text-xs font-semibold uppercase tracking-[0.5em] text-cream-200/85">Welcome to</p>
+          <h1 className="font-display text-6xl font-semibold leading-none tracking-wide text-gold-400 sm:text-7xl md:text-8xl">
+            {site.name}
+          </h1>
+          <p className="mt-5 font-display text-2xl italic text-cream-100 sm:text-3xl">{site.tagline}</p>
+          <span className="gold-rule mx-auto mt-6" aria-hidden />
+          <p className="mt-6 text-xs font-semibold uppercase tracking-[0.35em] text-gold-300">{site.motto}</p>
+          <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-cream-200/90">{hero.intro}</p>
+          <div className="mt-10 flex flex-wrap justify-center gap-4">
+            <Button href={whatsappLink()}>Order Now</Button>
+            <Button href="/menu" variant="cream">
+              View Menu
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* 2. The Uriel Experience */}
+      <section className="px-4 py-24">
+        <SectionHeading eyebrow="What makes us different" title="The Uriel Experience" />
+        <div className="mx-auto mt-14 grid max-w-6xl gap-6 md:grid-cols-3">
+          {experience.map((e) => (
+            <article
+              key={e.title}
+              className="group border border-cream-200 bg-white px-8 py-10 text-center shadow-sm transition-shadow hover:shadow-xl hover:shadow-burgundy-900/5"
+            >
+              <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full border border-gold-500/40 bg-cream-100 text-burgundy-800 transition-colors group-hover:bg-burgundy-800 group-hover:text-gold-400">
+                <Icon name={e.icon} className="h-7 w-7" />
+              </span>
+              <h3 className="mt-6 font-display text-2xl font-semibold text-burgundy-900">{e.title}</h3>
+              <p className="mt-3 leading-relaxed text-ink/75">{e.text}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* 3. Featured Menu */}
+      <section className="bg-motif bg-burgundy-900 px-4 py-24">
+        <SectionHeading eyebrow="Featured menu" title="A Variety of Delicious Delicacies" tone="dark">
+          Beautifully prepared meals inspired by Nigerian traditions, African flavours, and continental favourites.
+        </SectionHeading>
+        <div className="mx-auto mt-16 max-w-6xl space-y-16">
+          {featuredMenu.map((cat) => (
+            <div key={cat.slug}>
+              <div className="mb-6 flex flex-wrap items-end justify-between gap-3 border-b border-gold-500/25 pb-4">
+                <div>
+                  <h3 className="font-display text-3xl font-semibold text-gold-400">{cat.title}</h3>
+                  <p className="mt-1 text-sm text-cream-200/80">{cat.blurb}</p>
+                </div>
+                <Link
+                  href={`/menu#${cat.slug}`}
+                  className="inline-flex items-center gap-1 text-xs font-semibold uppercase tracking-[0.2em] text-cream-100 hover:text-gold-300"
+                >
+                  See more <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+                </Link>
+              </div>
+              <ul className={`grid grid-cols-2 gap-4 ${cat.items.length === 4 ? "md:grid-cols-4" : "md:grid-cols-3"}`}>
+                {cat.items.map((item) => (
+                  <li key={item.name} className="group relative">
+                    <ImageSlot
+                      image={item.image}
+                      className="aspect-[4/5] transition-transform duration-500 group-hover:scale-[1.02]"
+                      sizes="(min-width: 768px) 25vw, 50vw"
+                    />
+                    <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-burgundy-950/95 to-transparent px-4 pb-4 pt-12">
+                      <p className="font-display text-xl text-cream-50">{item.name}</p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+        <div className="mt-14 text-center">
+          <Button href="/menu" variant="outline">
+            Explore Our Menu
+          </Button>
+        </div>
+      </section>
+
+      {/* Weekday lunch subscription highlight */}
+      <section className="px-4 py-24">
+        <div className="mx-auto grid max-w-6xl items-center gap-12 border border-gold-500/30 bg-cream-100 p-8 sm:p-12 md:grid-cols-[1.2fr_1fr]">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.35em] text-forest-700">
+              Now serving {lunchPlan.location}
+            </p>
+            <h2 className="mt-3 font-display text-4xl font-semibold text-burgundy-900 sm:text-5xl">{lunchPlan.title}</h2>
+            <span className="gold-rule mt-5" aria-hidden />
+            <p className="mt-5 text-lg leading-relaxed text-ink/80">{lunchPlan.text}</p>
+            <div className="mt-8 flex flex-wrap gap-4">
+              <Button href={whatsappLink("Hello Uriel Cuisine! I'd like to subscribe to the weekday lunch plan in Agbara.")}>
+                Subscribe on WhatsApp
+              </Button>
+              <Button href="/services#meal-plans" variant="burgundy">
+                Learn More
+              </Button>
+            </div>
+          </div>
+          <ul className="space-y-4 bg-forest-900 p-8 text-cream-100">
+            <li className="text-xs font-semibold uppercase tracking-[0.3em] text-gold-400">{lunchPlan.schedule}</li>
+            {lunchPlan.includes.map((inc) => (
+              <li key={inc} className="flex items-center gap-3 font-display text-2xl">
+                <Check className="h-5 w-5 shrink-0 text-gold-400" aria-hidden /> {inc}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* 4. Chef's Story */}
+      <section className="bg-cream-100 px-4 py-24">
+        <div className="mx-auto grid max-w-6xl items-center gap-12 md:grid-cols-2">
+          <div className="relative">
+            <div className="absolute -left-4 -top-4 h-full w-full border border-gold-500/50" aria-hidden />
+            <ImageSlot
+              image={{ alt: "Chef Uriel in an elegant chef coat in her kitchen" }}
+              label="Portrait of Chef Uriel"
+              className="relative aspect-[4/5]"
+              sizes="(min-width: 768px) 50vw, 100vw"
+            />
+          </div>
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.35em] text-forest-700">The heart behind Uriel Cuisine</p>
+            <h2 className="mt-3 font-display text-4xl font-semibold leading-tight text-burgundy-900 sm:text-5xl">
+              Meet {site.chef.fullName}
+            </h2>
+            <span className="gold-rule mt-5" aria-hidden />
+            <blockquote className="mt-6 border-l-2 border-gold-500 pl-6 font-display text-2xl italic leading-snug text-ink/85">
+              &ldquo;From childhood moments of caring for others through food to creating a brand inspired by the Holy
+              Spirit, Chef Uriel believes every meal should carry love, excellence, and a story.&rdquo;
+            </blockquote>
+            <div className="mt-8">
+              <Button href="/our-story" variant="burgundy">
+                Read My Story
+              </Button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 5. Premium Packaging */}
+      <section className="bg-burgundy-950 px-4 py-24">
+        <SectionHeading eyebrow="Premium packaging" title="Every detail matters." tone="dark">
+          From the first look to the last bite.
+        </SectionHeading>
+        <ul className="mx-auto mt-14 grid max-w-6xl grid-cols-2 gap-4 md:grid-cols-4">
+          {packaging.map((p, i) => (
+            <li key={p.label} className={i % 2 === 1 ? "md:mt-10" : ""}>
+              <ImageSlot
+                image={p.image}
+                label={p.label}
+                className="aspect-[3/4] border border-gold-500/20"
+                sizes="(min-width: 768px) 25vw, 50vw"
+              />
+              <p className="mt-3 text-center text-xs uppercase tracking-[0.25em] text-cream-200/75">{p.label}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* 6. Services */}
+      <section className="px-4 py-24">
+        <SectionHeading eyebrow="Our services" title="Made for Every Table" />
+        <div className="mx-auto mt-14 grid max-w-6xl gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {homeServices.map((s) => (
+            <Link
+              key={s.title}
+              href="/services"
+              className="group flex flex-col items-center border-t-2 border-forest-700 bg-white px-6 py-10 text-center shadow-sm transition hover:-translate-y-1 hover:shadow-xl hover:shadow-burgundy-900/5"
+            >
+              <Icon name={s.icon} className="h-10 w-10 text-burgundy-700 transition-colors group-hover:text-gold-600" />
+              <h3 className="mt-5 font-display text-2xl font-semibold text-burgundy-900">{s.title}</h3>
+              <p className="mt-2 text-sm text-ink/70">{s.text}</p>
+            </Link>
+          ))}
+        </div>
+        <p className="mx-auto mt-10 max-w-2xl text-center text-sm text-ink/70">
+          Event catering &amp; hospitality · African fusion meals &amp; private dining · Available for booking and travel.
+        </p>
+      </section>
+
+      {/* 7. Testimonials */}
+      <section className="bg-cream-100 px-4 py-24">
+        <SectionHeading eyebrow="Kind words" title="What Our Customers Say" />
+        <div className="mx-auto mt-14 grid max-w-6xl gap-6 md:grid-cols-3">
+          {testimonials.map((t, i) => (
+            <figure key={i} className="relative flex flex-col bg-white p-8 shadow-sm">
+              <Quote className="h-8 w-8 text-gold-500" aria-hidden />
+              <blockquote className="mt-4 flex-1 font-display text-xl italic leading-snug text-ink/85">{t.quote}</blockquote>
+              <figcaption className="mt-6 border-t border-cream-200 pt-4">
+                <p className="font-semibold text-burgundy-900">{t.name}</p>
+                <p className="text-xs uppercase tracking-[0.2em] text-forest-700">{t.detail}</p>
+              </figcaption>
+              {t.placeholder && (
+                <span className="absolute right-4 top-4 rounded-full bg-cream-100 px-2 py-0.5 text-[0.6rem] uppercase tracking-wider text-ink/50">
+                  Sample
+                </span>
+              )}
+            </figure>
+          ))}
+        </div>
+      </section>
+
+      <OrderCTA />
+    </>
+  );
+}
