@@ -437,6 +437,14 @@ export const monthlyRotation = [
 
 export const certifications = [
   {
+    institution: "My Food by Hilda, with Hilda Baci",
+    award: "Certificate of Completion",
+    course: "Record-Breaking Online Cooking Class",
+    detail: "28 July to 1 September 2023",
+    date: "September 2023",
+    icon: "crown",
+  },
+  {
     institution: "Osas Cakes, Pastries 'n' Event Mgt",
     award: "Certificate of Completion",
     course: "Advanced Cake Making, Pastries & Small Chops",
