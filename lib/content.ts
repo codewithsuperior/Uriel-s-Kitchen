@@ -688,7 +688,8 @@ export type Dish = {
   price?: number;
   /** Shown after the price, e.g. "per kg". */
   priceUnit?: string;
-  image: { src: string; alt: string };
+  /** Leave out until a photo is ready; the card then shows a branded placeholder. */
+  image?: { src: string; alt: string };
   /** Optional accompaniment shown as a small inset photo. */
   side?: { label: string; src: string; alt: string; /** Zoom in to crop borders in the photo. */ zoom?: boolean };
 };
@@ -872,6 +873,27 @@ export const dishes: Dish[] = [
     image: {
       src: "/images/dishes/peppered-old-layer-chicken.jpg",
       alt: "Fried old layer chicken pieces coated in red pepper sauce and onions",
+    },
+  },
+  {
+    id: "pepper-glazed-chicken-wings",
+    name: "Fried & Pepper Glazed Chicken Wings",
+    description:
+      "Crispy fried chicken wings tossed in a sticky, spicy pepper glaze. Sold by the kilo, perfect for parties and family trays.",
+    price: 20000,
+    priceUnit: "per kg",
+    // image: add Chef Uriel's own photo here; a placeholder shows until then
+  },
+  {
+    id: "peppered-turkey-arm",
+    name: "Fried Turkey Arm Dipped in Pepper Sauce",
+    description:
+      "Fried turkey arms dipped in a rich, spicy pepper sauce, packed generously in a 2-litre container. Made for sharing.",
+    price: 25000,
+    priceUnit: "per 2 litres",
+    image: {
+      src: "/images/dishes/peppered-turkey-arm.jpg",
+      alt: "Fried turkey arms coated in spicy red pepper sauce",
     },
   },
 ];

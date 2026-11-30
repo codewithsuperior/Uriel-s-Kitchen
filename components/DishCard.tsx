@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { naira, type Dish } from "@/lib/content";
 import { whatsappLink } from "@/lib/site";
-import { WhatsAppIcon } from "./Icon";
+import { Icon, WhatsAppIcon } from "./Icon";
 
 /** A single priced dish: photo, optional side inset, description, price and order button. */
 export function DishCard({ dish, flip = false }: { dish: Dish; flip?: boolean }) {
@@ -13,13 +13,21 @@ export function DishCard({ dish, flip = false }: { dish: Dish; flip?: boolean })
       }`}
     >
       <div className={`relative aspect-[4/3] md:aspect-auto md:min-h-[26rem] ${flip ? "md:order-2" : ""}`}>
-        <Image
-          src={dish.image.src}
-          alt={dish.image.alt}
-          fill
-          sizes="(min-width: 768px) 50vw, 100vw"
-          className="object-cover"
-        />
+        {dish.image ? (
+          <Image
+            src={dish.image.src}
+            alt={dish.image.alt}
+            fill
+            sizes="(min-width: 768px) 50vw, 100vw"
+            className="object-cover"
+          />
+        ) : (
+          /* Photo coming soon: branded placeholder */
+          <div className="bg-motif absolute inset-0 flex flex-col items-center justify-center gap-3 bg-forest-900 text-center">
+            <Icon name="star" className="h-10 w-10 text-gold-400/80" />
+            <p className="text-xs font-semibold uppercase tracking-[0.3em] text-cream-200/80">Photo coming soon</p>
+          </div>
+        )}
         {dish.side && (
           <figure className="absolute bottom-4 right-4 flex items-center gap-3 rounded-full bg-burgundy-950/85 py-1.5 pl-1.5 pr-4 backdrop-blur">
             <span className="relative h-14 w-14 overflow-hidden rounded-full border-2 border-gold-500">
