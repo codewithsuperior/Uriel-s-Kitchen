@@ -686,6 +686,8 @@ export type Dish = {
   description: string;
   /** Leave out while the price is being confirmed; the card then says "Message us for price". */
   price?: number;
+  /** Shown after the price, e.g. "per kg". */
+  priceUnit?: string;
   image: { src: string; alt: string };
   /** Optional accompaniment shown as a small inset photo. */
   side?: { label: string; src: string; alt: string; /** Zoom in to crop borders in the photo. */ zoom?: boolean };
@@ -822,6 +824,30 @@ export const dishes: Dish[] = [
       label: "With caramelized plantain",
       src: "/images/dishes/fried-plantain.jpg",
       alt: "Golden caramelized plantain strips on a wooden tray",
+    },
+  },
+  {
+    id: "suya-spice-grilled-drumsticks",
+    name: "Suya Spice Grilled Drumsticks",
+    description:
+      "Chicken drumsticks coated in nutty Hausa Suya spice and grilled until smoky, golden and tender. Sold by the kilo, perfect for parties and family trays.",
+    price: 20000,
+    priceUnit: "per kg",
+    image: {
+      src: "/images/dishes/suya-drumsticks.jpg",
+      alt: "A tray of suya-spiced grilled chicken drumsticks",
+    },
+  },
+  {
+    id: "fried-drumsticks",
+    name: "Fried Drumsticks",
+    description:
+      "Well-seasoned chicken drumsticks, fried until crisp and golden outside and juicy inside. Sold by the kilo, perfect for parties and family trays.",
+    price: 16000,
+    priceUnit: "per kg",
+    image: {
+      src: "/images/dishes/fried-drumsticks.jpg",
+      alt: "A pot full of crispy golden fried chicken drumsticks",
     },
   },
 ];

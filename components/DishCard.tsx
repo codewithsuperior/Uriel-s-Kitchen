@@ -48,13 +48,15 @@ export function DishCard({ dish, flip = false }: { dish: Dish; flip?: boolean })
 
         <div className="mt-auto flex flex-wrap items-center justify-between gap-4 pt-8">
           {dish.price ? (
-            <p className="font-display text-4xl font-semibold text-burgundy-800">{naira(dish.price)}</p>
+            <p className="font-display text-4xl font-semibold text-burgundy-800">{naira(dish.price)}
+              {dish.priceUnit && <span className="ml-1 font-sans text-sm font-semibold uppercase tracking-[0.15em] text-ink/60">{dish.priceUnit}</span>}
+            </p>
           ) : (
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-burgundy-800">Message us for price</p>
           )}
           <a
             href={whatsappLink(
-              `Hello Uriel Cuisine! I'd like to order the ${dish.name}${dish.price ? ` (${naira(dish.price)})` : ""}.`,
+              `Hello Uriel Cuisine! I'd like to order the ${dish.name}${dish.price ? ` (${naira(dish.price)}${dish.priceUnit ? ` ${dish.priceUnit}` : ""})` : ""}.`,
             )}
             target="_blank"
             rel="noopener noreferrer"
