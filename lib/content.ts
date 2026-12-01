@@ -66,7 +66,13 @@ export const featuredMenu: MenuCategory[] = [
     items: [
       { name: "Pasta Dishes", image: { src: "/images/dishes/spaghetti-bolognese.jpg", alt: "Spaghetti Bolognese with minced-meat sauce" } },
       { name: "Grilled Meals", image: { src: "/images/dishes/grilled-croaker.jpg", alt: "Spiced whole grilled Croaker fish" } },
-      { name: "Modern Cuisine", image: { alt: "Modern plated cuisine" } },
+      {
+        name: "Modern Cuisine",
+        image: {
+          src: "/images/dishes/premium-potato-salad.jpg",
+          alt: "Creamy potato salad with diced potatoes, carrots, green peas, chicken franks and egg in a wooden bowl",
+        },
+      },
     ],
   },
   {
@@ -977,6 +983,8 @@ export type Side = {
   name: string;
   description: string;
   price?: number;
+  /** Shown after the price, e.g. "per 250ml". */
+  priceUnit?: string;
   image: { src: string; alt: string };
 };
 
@@ -997,6 +1005,18 @@ export const sides: Side[] = [
     image: {
       src: "/images/dishes/suya-chicken-salad.jpg",
       alt: "Creamy chicken salad with lettuce, sweetcorn, peas and carrots on a teal plate",
+    },
+  },
+  {
+    id: "premium-potato-salad",
+    name: "Premium Potato Salad",
+    description:
+      "A delightful medley of tender, boiled French potatoes, crisp carrots, sweet green peas, savoury chicken franks and perfectly boiled eggs, generously coated in a rich, creamy mayonnaise dressing.",
+    price: 10000,
+    priceUnit: "per 250ml",
+    image: {
+      src: "/images/dishes/premium-potato-salad.jpg",
+      alt: "Creamy potato salad with diced potatoes, carrots, green peas, chicken franks and egg in a wooden bowl",
     },
   },
 ];
