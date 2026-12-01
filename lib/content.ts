@@ -80,7 +80,13 @@ export const featuredMenu: MenuCategory[] = [
     title: "Signature Packages",
     blurb: "Elegant trays and boxes for celebrations, offices, and gifting.",
     items: [
-      { name: "Event Trays", image: { alt: "Catering event trays" } },
+      {
+        name: "Event Trays",
+        image: {
+          src: "/images/dishes/event-trays-buffet.jpg",
+          alt: "Buffet table set with covered stainless-steel chafing dishes, stacks of plates and cutlery",
+        },
+      },
       { name: "Premium Boxes", image: { alt: "Premium meal boxes" } },
       { name: "Corporate Meals", image: { alt: "Corporate meal packs" } },
     ],
