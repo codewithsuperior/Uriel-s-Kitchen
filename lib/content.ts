@@ -64,7 +64,7 @@ export const featuredMenu: MenuCategory[] = [
     title: "Continental Favourites",
     blurb: "Thoughtfully crafted meals from different cuisines, finished with our signature touch.",
     items: [
-      { name: "Pasta Dishes", image: { alt: "Plated pasta dish" } },
+      { name: "Pasta Dishes", image: { src: "/images/dishes/spaghetti-bolognese.jpg", alt: "Spaghetti Bolognese with minced-meat sauce" } },
       { name: "Grilled Meals", image: { src: "/images/dishes/grilled-croaker.jpg", alt: "Spiced whole grilled Croaker fish" } },
       { name: "Modern Cuisine", image: { alt: "Modern plated cuisine" } },
     ],
@@ -855,6 +855,17 @@ export const dishes: Dish[] = [
     image: {
       src: "/images/dishes/egusi-soup-bowl.jpg",
       alt: "A large bowl of rich egusi soup with leafy greens and assorted protein",
+    },
+  },
+  {
+    id: "spaghetti-bolognese",
+    name: "Spaghetti Bolognese",
+    description:
+      "Spaghetti pasta mixed in the Italian Bolognese sauce of minced meat and fresh vegetables to taste.",
+    price: 15000,
+    image: {
+      src: "/images/dishes/spaghetti-bolognese.jpg",
+      alt: "Spaghetti topped with a rich minced-meat Bolognese sauce, grated cheese and fresh herbs",
     },
   },
 ];
