@@ -868,6 +868,17 @@ export const dishes: Dish[] = [
       alt: "Spaghetti topped with a rich minced-meat Bolognese sauce, grated cheese and fresh herbs",
     },
   },
+  {
+    id: "jollof-spaghetti",
+    name: "Jollof Spaghetti Pasta",
+    description:
+      "Well-cooked spaghetti mixed in a spiced-up sauce of blended tomatoes, garnished with bell peppers for flavour and taste.",
+    price: 12000,
+    image: {
+      src: "/images/dishes/jollof-spaghetti.jpg",
+      alt: "A forkful of jollof spaghetti lifted from a pan, tossed with strips of red and yellow bell pepper",
+    },
+  },
 ];
 
 /* ---------- Grills & party packs (priced by weight or pack) ---------- */
