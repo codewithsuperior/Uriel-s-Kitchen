@@ -879,6 +879,17 @@ export const dishes: Dish[] = [
       alt: "A forkful of jollof spaghetti lifted from a pan, tossed with strips of red and yellow bell pepper",
     },
   },
+  {
+    id: "yaji-beef-spaghetti",
+    name: "Signature Yaji Spiced & Diced Beef Spaghetti",
+    description:
+      "A well-seasoned sauce of diced beef and yaji spice, tossed with spaghetti to release its full flavour and taste.",
+    price: 18000,
+    image: {
+      src: "/images/dishes/yaji-beef-spaghetti.jpg",
+      alt: "Spaghetti tossed with diced yaji-spiced beef, carrots, onions and green and red peppers",
+    },
+  },
 ];
 
 /* ---------- Grills & party packs (priced by weight or pack) ---------- */
