@@ -826,6 +826,16 @@ export const dishes: Dish[] = [
     },
   },
   {
+    id: "asun-smokey-jollof",
+    name: "Asun Smokey Jollof",
+    description:
+      "Our signature smoky party Jollof rice, cooked with tender, peppery pieces of spicy grilled goat meat (Asun).",
+    image: {
+      src: "/images/dishes/asun-smokey-jollof.jpg",
+      alt: "A foil tray of smoky jollof rice studded with pieces of peppered goat meat",
+    },
+  },
+  {
     id: "ofada-rice-stew",
     name: "Ofada Rice & Assorted Ofada Stew",
     description:
