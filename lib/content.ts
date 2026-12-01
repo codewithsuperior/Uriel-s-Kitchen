@@ -918,7 +918,10 @@ export const grills: Dish[] = [
       "Crispy fried chicken wings tossed in a sticky, spicy pepper glaze. Sold by the kilo, perfect for parties and family trays.",
     price: 20000,
     priceUnit: "per kg",
-    // image: add Chef Uriel's own photo here; a placeholder shows until then
+    image: {
+      src: "/images/dishes/pepper-glazed-wings.jpg",
+      alt: "Golden fried chicken wings piled high in a foil tray",
+    },
   },
   {
     id: "peppered-turkey-arm",
