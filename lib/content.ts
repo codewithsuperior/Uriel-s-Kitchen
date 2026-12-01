@@ -886,8 +886,8 @@ export const dishes: Dish[] = [
       "A well-seasoned sauce of diced beef and yaji spice, tossed with spaghetti to release its full flavour and taste.",
     price: 18000,
     image: {
-      src: "/images/dishes/yaji-beef-spaghetti.jpg",
-      alt: "Spaghetti tossed with diced yaji-spiced beef, carrots, onions and green and red peppers",
+      src: "/images/dishes/yaji-beef-spaghetti-plated.jpg",
+      alt: "Yaji-spiced beef spaghetti with strips of beef and red, yellow and green bell peppers on a black plate",
     },
   },
 ];
